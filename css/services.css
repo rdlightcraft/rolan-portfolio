@@ -1,30 +1,33 @@
-/* Services list */
-.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.svc li{border-bottom:1px solid var(--line);position:relative;z-index:0}
-.svc a{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;align-items:baseline;padding-block:26px;text-decoration:none;transition:padding .4s var(--ease)}
-.svc h3{font-size:clamp(1.25rem,2.4vw,1.7rem)}
-.svc p{color:var(--muted)}
-.svc .go{color:var(--faint);font-family:var(--f-mono);transition:color .3s,transform .4s var(--ease)}
-.svc a::before{content:"";position:absolute;inset:0 -14px;border-radius:12px;background:var(--surface);opacity:0;transition:opacity .3s;z-index:-1}
-.svc a:hover{padding-left:14px}
-.svc a:hover::before{opacity:1}
+/* Services: a two-column numbered contents page */
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--rule);counter-reset:svc}
+.svc li{border-bottom:1px solid var(--line)}
+.svc a{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding-block:28px;text-decoration:none}
+.svc a::before{counter-increment:svc;content:counter(svc,decimal-leading-zero);grid-row:span 2;font:italic 300 1.1rem/1 var(--f-display);color:var(--action)}
+.svc h3{font-size:clamp(1.4rem,2.2vw,1.9rem);transition:color .3s}
+.svc p{color:var(--muted);grid-column:2;max-width:40ch}
+.svc .go{grid-column:3;grid-row:1;color:var(--faint);transition:color .3s,transform .4s var(--ease)}
 .svc a:hover h3,.svc a:hover .go{color:var(--action)}
 .svc a:hover .go{transform:translateX(6px)}
 
 /* Websites: the mock site that re-composes (transform only) */
-.webdev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
-.webdev h2{margin:18px 0 22px}
-.webdev ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
-.webdev li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.95rem}
-.webdev li strong{font-weight:600}
+.webdev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.webdev h2{margin:22px 0 24px}
+.webdev ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule)}
+.webdev li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.98rem}
+.webdev li strong{font:italic 400 1.15rem/1.3 var(--f-display)}
 .webdev li span{color:var(--muted)}
-.meta{margin-top:20px;font:400 .82rem/1.5 var(--f-mono);color:var(--signal)}
-.browser{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(var(--glow),.55)}
-.browser-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.browser-bar i{width:9px;height:9px;border-radius:50%;background:var(--wire)}
+.meta{margin-top:20px;font:italic 400 1rem/1.5 var(--f-display);color:var(--signal)}
+.browser{background:var(--bg);border:1px solid var(--rule);overflow:hidden;box-shadow:14px 14px 0 var(--chip)}
+.browser-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.browser-bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--wire)}
 .browser-bar span{margin-left:10px;font:400 .72rem/9px var(--f-mono);color:var(--faint)}
-.stage{position:relative;aspect-ratio:16/10;background:var(--well);overflow:hidden}
-.stage b{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:4px;background:var(--chip);transform-origin:0 0;transition:transform .9s var(--ease)}
+.stage{position:relative;aspect-ratio:16/10;background:var(--surface);overflow:hidden}
+.stage b{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--chip);transform-origin:0 0;transition:transform 1s var(--ease)}
 .stage b.a{background:var(--action)}
-.stage b.s{background:var(--signal);opacity:.9}
-@media (max-width:860px){.webdev{grid-template-columns:1fr}.webdev li{grid-template-columns:1fr;gap:2px}.svc a{grid-template-columns:1fr auto}.svc p{grid-column:1/-1;grid-row:2}}
+.stage b.s{background:var(--ink)}
+@media (max-width:860px){
+  .webdev{grid-template-columns:1fr}
+  .webdev li{grid-template-columns:1fr;gap:2px}
+  .svc{grid-template-columns:1fr}
+  .browser{box-shadow:8px 8px 0 var(--chip)}
+}

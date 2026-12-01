@@ -1,48 +1,49 @@
-/* How I work */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
-.steps li{padding:0 22px 0 0;display:grid;gap:10px;align-content:start}
-.steps li::before{counter-increment:s;content:"0" counter(s);font:500 .82rem/1 var(--f-mono);color:var(--action);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.steps h3{font-size:1.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
-.steps p{color:var(--muted);font-size:.95rem}
+/* How I work: big italic numerals */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.steps li{display:grid;gap:12px;align-content:start;border-top:1px solid var(--rule);padding-top:18px}
+.steps li::before{counter-increment:s;content:counter(s);font:italic 280 clamp(4rem,7vw,6.5rem)/.8 var(--f-display);color:var(--action);letter-spacing:-.04em;margin-bottom:10px}
+.steps h3{font-size:1.55rem}
+.steps p{color:var(--muted);font-size:.98rem}
 
-/* About */
-.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
-.about h2{margin:18px 0 28px}
-.about .lede{color:var(--ink);font-size:1.12rem}
-.about .lede+.lede{color:var(--muted);font-size:1rem;margin-top:18px}
-.kit{margin:0;border-top:1px solid var(--line)}
-.kit div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.95rem}
-.kit dt{color:var(--muted)}
-.kit dd{margin:0;text-align:right}
+/* About: a feature with a pull quote */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.about h2{margin:22px 0 32px}
+.about .lede{color:var(--ink);font:400 clamp(1.25rem,1.05rem + .8vw,1.65rem)/1.45 var(--f-display);font-variation-settings:"opsz" 36,"WONK" 0;max-width:36ch}
+.about .lede+.lede{color:var(--muted);font:400 1.05rem/1.7 var(--f-body);margin-top:22px;max-width:52ch}
+.kit{margin:0;border-top:1px solid var(--rule)}
+.kit div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.kit dt{font:500 .7rem/1.6 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.kit dd{margin:0;font-family:var(--f-display);font-size:1.08rem}
 
 /* Contact */
-.cta{position:relative;overflow:hidden;border-top:1px solid var(--line)}
-.cta .arc{position:absolute;right:-320px;top:-120px;width:760px;height:760px;border-radius:50%;border-top:2px solid var(--signal);border-left:2px solid transparent;box-shadow:0 -18px 60px -30px rgba(var(--glow),.9);transform:rotate(-24deg);opacity:.6;pointer-events:none}
-.cta-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
-.cta h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:13ch;margin:18px 0 22px}
-.cta-book{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
-.cta-book picture{width:150px;flex:none}
+.cta{position:relative;border-top:1px solid var(--rule);background:var(--surface)}
+.cta .arc{display:none}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.cta h2{font-size:clamp(3rem,8vw,7rem);font-weight:320;letter-spacing:-.045em;line-height:.92;max-width:11ch;margin:22px 0 28px}
+.cta-book{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap}
+.cta-book picture{width:140px;flex:none}
 .cta-book img{width:100%;height:auto}
-.form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
-.form h3{font-size:1.3rem;font-weight:600}
-.form p.note{color:var(--muted);font-size:.9rem}
-.form label{display:grid;gap:6px;font:500 .82rem/1.2 var(--f-mono);color:var(--muted)}
-.form input,.form textarea{font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
-.form textarea{min-height:130px;resize:vertical}
-.form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--signal);outline-offset:1px;border-color:transparent}
-.form button{justify-self:start;border:0;cursor:pointer}
+.form{display:grid;gap:22px;border-top:1px solid var(--rule);padding-top:22px}
+.form h3{font-size:1.8rem;font-style:italic;font-weight:300}
+.form p.note{color:var(--muted);font-size:.95rem;margin-top:-12px}
+.form label{display:grid;gap:4px;font:500 .7rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.form input,.form textarea{font:400 1.15rem/1.4 var(--f-display);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--wire);border-radius:0;padding:10px 0;width:100%;text-transform:none;letter-spacing:0}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus-visible,.form textarea:focus-visible{outline:none;border-bottom:2px solid var(--signal);padding-bottom:9px}
+.form button{justify-self:start;cursor:pointer}
 .hp{position:absolute;left:-9999px}
 
-/* Footer */
-.foot{border-top:1px solid var(--line)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:28px 48px;font:400 .82rem/1.5 var(--f-mono);color:var(--faint)}
+/* Footer: the colophon */
+.foot{border-top:1px solid var(--rule)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:28px 48px;font:400 .78rem/1.6 var(--f-mono);color:var(--faint)}
+.foot .sign{flex-basis:100%;font:italic 280 clamp(3.2rem,13vw,12rem)/.9 var(--f-display);letter-spacing:-.05em;color:var(--ink);margin:12px 0 24px}
 .foot a{color:var(--muted);text-decoration:none}
-.foot a:hover{color:var(--ink)}
+.foot a:hover{color:var(--action)}
 .privacy{flex-basis:100%;margin:0;padding-right:min(30vw,420px);text-wrap:pretty}
 @media (max-width:860px){.privacy{padding-right:0}}
 
 @media (max-width:860px){
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}
-  .about,.cta-grid{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about,.cta-grid{grid-template-columns:1fr}
 }
-@media (max-width:420px){.steps{grid-template-columns:1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.steps li::before{font-size:3.4rem}}

@@ -1,5 +1,5 @@
 // Page-transition curtain between the home page and case studies.
-// Leaving: a teal panel rises over the page, then the browser navigates.
+// Leaving: an ink panel rises over the page, then the browser navigates.
 // Arriving: if we came through the curtain, it starts closed and lifts away.
 const KEY = 'rd-curtain';
 

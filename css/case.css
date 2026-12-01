@@ -1,30 +1,32 @@
 /* case study pages */
-.case-hero{padding-block:clamp(40px,7vw,88px) 32px;display:grid;gap:18px}
-.back{justify-self:start;font:500 .86rem/1 var(--f-mono);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;transition:border-color .3s}
-.back:hover{border-color:var(--signal)}
-.case-hero h1{font-size:var(--step-3);font-weight:800}
-.case-hero .metric{font:600 var(--step-1)/1.2 var(--f-display);color:var(--signal)}
-.case-shot{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(80% 90% at 0% 100%,rgba(var(--glow),.22),transparent 60%),var(--well);aspect-ratio:21/9;display:grid;place-items:center}
+.case-hero{padding-block:clamp(32px,6vw,80px) 36px;display:grid;gap:20px}
+.back{justify-self:start;font:500 .74rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:6px;border-bottom:1px solid var(--ink);transition:color .3s,border-color .3s}
+.back:hover{color:var(--action);border-color:var(--action)}
+.case-hero h1{font-size:clamp(3rem,10vw,8.5rem);font-weight:330;line-height:.92;letter-spacing:-.045em}
+.case-hero .metric{font:italic 300 var(--step-2)/1.15 var(--f-display);color:var(--action);letter-spacing:-.02em}
+.case-shot{position:relative;overflow:hidden;background:#1C1F20;aspect-ratio:21/9;display:grid;place-items:center;border-top:1px solid var(--rule)}
+.case-shot:has(img[width="563"]){background:var(--chip)}
 .case-shot picture{position:absolute;inset:0}
 .case-shot img{width:100%;height:100%;object-fit:contain;padding:clamp(12px,3vw,32px)}
-.case-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:56px}
-.case-cols h2{font:500 .82rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--action);margin-bottom:16px}
-.case-cols p{color:var(--muted)}
+.case-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:56px}
+.case-cols section{border-top:1px solid var(--rule);padding-top:16px}
+.case-cols h2{font:500 .74rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
+.case-cols p{font:400 1.2rem/1.5 var(--f-display);font-variation-settings:"opsz" 24,"WONK" 0;color:var(--ink)}
 .case-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
 .case-cols li{padding-left:1.2em;position:relative}
-.case-cols li::before{content:"▸";position:absolute;left:0;color:var(--signal)}
+.case-cols li::before{content:"—";position:absolute;left:0;color:var(--action)}
 .case-cols .tags{margin-top:0}
-.case-actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--line)}
-.next{display:grid;gap:10px;padding-block:48px 96px;text-decoration:none}
-.next .n{font:800 clamp(2rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.025em;transition:color .3s}
-.next:hover .n{color:var(--signal)}
+.case-actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+.next{display:grid;gap:12px;padding-block:48px 112px;text-decoration:none}
+.next .n{font:330 clamp(2.4rem,7vw,5.6rem)/1 var(--f-display);font-variation-settings:"opsz" 144,"WONK" 0;letter-spacing:-.04em;transition:color .3s}
+.next:hover .n{color:var(--action)}
 @media (max-width:860px){.case-cols{grid-template-columns:1fr;gap:32px;padding-block:40px}.case-shot{aspect-ratio:16/10}}
 
-/* page-transition curtain (js/curtain.js) */
-.curtain{position:fixed;inset:0;z-index:50;background:var(--signal);transform:scaleY(0);transform-origin:bottom;pointer-events:none;display:grid;place-items:center}
-.curtain span{font:800 clamp(1.6rem,4vw,3rem)/1 var(--f-display);color:var(--bg);letter-spacing:-.02em;opacity:0;transition:opacity .2s}
-.curtain.cover{transition:transform .55s cubic-bezier(.76,0,.24,1);transform:scaleY(1)}
+/* page-transition curtain (js/curtain.js): an ink page turns over */
+.curtain{position:fixed;inset:0;z-index:50;background:var(--ink);transform:scaleY(0);transform-origin:bottom;pointer-events:none;display:grid;place-items:center}
+.curtain span{font:italic 300 clamp(2rem,6vw,4.4rem)/1 var(--f-display);color:var(--bg);letter-spacing:-.03em;opacity:0;transition:opacity .2s}
+.curtain.cover{transition:transform .6s cubic-bezier(.76,0,.24,1);transform:scaleY(1)}
 .curtain.cover span,.curtain.held span{opacity:1}
 .curtain.held{transform:scaleY(1);transform-origin:top}
-.curtain.lift{transition:transform .55s cubic-bezier(.76,0,.24,1);transform:scaleY(0);transform-origin:top}
+.curtain.lift{transition:transform .6s cubic-bezier(.76,0,.24,1);transform:scaleY(0);transform-origin:top}
 .curtain.lift span{opacity:0}
