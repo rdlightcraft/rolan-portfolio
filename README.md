@@ -7,11 +7,10 @@ Rolan Daniel's portfolio site. Plain HTML, CSS and JavaScript, hosted on Netlify
 - `index.html` is the home page: hero, Watch one run, Selected builds, Services, Websites, How I work, About, Contact.
 - `work/*.html` are the case study pages. They're generated from the list in `tools/cases.py`. Edit a case there, run `python3 tools/cases.py`, and commit the HTML.
 - `css/tokens.css` holds the Signal palette, fonts and type scale. Every colour comes from there.
-- `js/` has one small module per effect, loaded from `js/main.js` (home) and `js/case.js` (case pages):
+- `js/` has one small module per effect (the floating hover preview was removed after review), loaded from `js/main.js` (home) and `js/case.js` (case pages):
   - `net.js` live workflow network (hero)
   - `run.js` scroll-scrubbed invoice workflow (GSAP, desktop only, from `js/vendor/`)
   - `split.js` split-text headings
-  - `hover.js` hover previews on lists
   - `reveal.js` image wipe on project cards
   - `curtain.js` page-transition curtain for case studies
   - `recompose.js` the self-recomposing website mock
