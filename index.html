@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/run.css">
+<link rel="stylesheet" href="css/work.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
   <div class="wrap">
     <a class="brand" href="#main"><i aria-hidden="true"></i>Rolan Daniel</a>
     <ul class="links">
+      <li><a href="#work">Work</a></li>
       <li><a href="#run">How it works</a></li>
     </ul>
     <a class="btn btn-sm" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a call</a>
@@ -44,7 +46,7 @@
         <p class="lede">I design and build AI automations, websites and small products for small businesses buried in manual work. Invoices, hiring screens, customer replies, and SnapFolio, which turns a CV into a portfolio.</p>
         <div class="ctas">
           <a class="btn" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a 30-min call <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-link" href="#run">Watch a workflow run</a>
+          <a class="btn-link" href="#work">See my builds</a>
         </div>
         <div class="creds">
           <span>15+ yrs software engineering</span>
@@ -76,6 +78,45 @@
         </div>
         <div class="log" aria-live="polite"></div>
         <p class="sample">Sample run with example data, for illustration.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="work" aria-labelledby="work-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Selected builds</p>
+        <h2 id="work-title">Things I've built <span class="accent">and shipped.</span></h2>
+        <p class="lede">Real workflows and products, each with a video walkthrough.</p>
+      </div>
+      <div class="work">
+        <a class="card" href="https://snapfolio.snappythebuilder.com" target="_blank" rel="noopener">
+          <div class="shot wipe mascot"><picture><source type="image/avif" srcset="assets/img/work/snapfolio-snappy-sm.avif 338w, assets/img/work/snapfolio-snappy-lg.avif 563w" sizes="(max-width: 860px) 60vw, 340px"><img src="assets/img/work/snapfolio-snappy-lg.webp" srcset="assets/img/work/snapfolio-snappy-sm.webp 338w, assets/img/work/snapfolio-snappy-lg.webp 563w" sizes="(max-width: 860px) 60vw, 340px" width="563" height="700" loading="lazy" decoding="async" alt="Snappy, the SnapFolio mascot, holding a phone that shows a portfolio site"></picture></div>
+          <div class="card-body">
+            <p class="eyebrow">Product · SnapFolio</p>
+            <p class="metric">A CV in. <span class="accent">A portfolio out.</span></p>
+            <p>A Claude prompt kit that turns a CV into a one-page portfolio site anyone can publish, with no code.</p>
+            <div class="tags"><span>Claude</span><span>Prompt kit</span><span>HTML</span></div>
+            <span class="more">Visit SnapFolio <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card flip" href="https://youtu.be/O24KxA6U8BE" target="_blank" rel="noopener">
+          <div class="shot wipe contain"><picture><source type="image/avif" srcset="assets/img/work/invoice-sm.avif 640w, assets/img/work/invoice-lg.avif 1200w" sizes="(max-width: 860px) 100vw, 640px"><img src="assets/img/work/invoice-lg.webp" srcset="assets/img/work/invoice-sm.webp 640w, assets/img/work/invoice-lg.webp 1200w" sizes="(max-width: 860px) 100vw, 640px" width="1200" height="596" loading="lazy" decoding="async" alt="The n8n invoice workflow: Gmail trigger, PDF extraction, AI check, validation, duplicate lookup and Google Sheets"></picture></div>
+          <div class="card-body">
+            <p class="eyebrow">Automation · Invoices</p>
+            <p class="metric">~30 sec <span class="accent">per invoice</span></p>
+            <p>Invoice emails become clean spreadsheet rows, with duplicates blocked before they're saved.</p>
+            <div class="tags"><span>n8n</span><span>Gmail</span><span>LLM extraction</span><span>Google Sheets</span></div>
+            <span class="more">Watch the walkthrough <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+      <div class="index">
+        <p class="eyebrow">More builds</p>
+        <ul class="idx">
+          <li><a href="https://www.youtube.com/watch?v=ymf0FUe1AFc" target="_blank" rel="noopener" data-prev="assets/img/work/hiring-sm.webp"><span class="n">Hiring assistant</span><span class="d">~10 min for 50 CVs</span><span class="k">Automation</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://youtu.be/RsKEWiVI02A" target="_blank" rel="noopener" data-prev="assets/img/work/shop-sm.webp"><span class="n">Shop assistant</span><span class="d">Replies in seconds</span><span class="k">AI assistant</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://youtu.be/-euc2zOeC6c" target="_blank" rel="noopener" data-prev="assets/img/work/jobs-sm.webp"><span class="n">Job search assistant</span><span class="d">Openings found, drafts ready</span><span class="k">Automation</span><span class="go" aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
