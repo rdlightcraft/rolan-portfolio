@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/run.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -21,7 +22,9 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#main"><i aria-hidden="true"></i>Rolan Daniel</a>
-    <ul class="links"></ul>
+    <ul class="links">
+      <li><a href="#run">How it works</a></li>
+    </ul>
     <a class="btn btn-sm" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
 </header>
@@ -41,12 +44,38 @@
         <p class="lede">I design and build AI automations, websites and small products for small businesses buried in manual work. Invoices, hiring screens, customer replies, and SnapFolio, which turns a CV into a portfolio.</p>
         <div class="ctas">
           <a class="btn" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a 30-min call <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-link" href="#run">Watch a workflow run</a>
         </div>
         <div class="creds">
           <span>15+ yrs software engineering</span>
           <span>Enterprise SRE background</span>
           <span>n8n · APIs · LLMs</span>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="run" aria-labelledby="run-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Watch one run</p>
+        <h2 id="run-title">An invoice email becomes a <span class="accent">clean row.</span></h2>
+      </div>
+      <div class="bench">
+        <div class="bench-top">
+          <p>The invoice workflow, step by step, with the checks that stop bad data.</p>
+          <button class="run" type="button">▶ Run sample</button><span class="scrub-hint">Scroll to run it ↓</span>
+        </div>
+        <div class="flowwrap"><span class="bar" aria-hidden="true"></span>
+          <ol class="flow">
+            <li class="node"><span class="dot" aria-hidden="true">@</span><strong>Email arrives</strong><small>Gmail trigger</small></li>
+            <li class="node"><span class="dot" aria-hidden="true">AI</span><strong>Read the invoice</strong><small>LLM extracts fields</small></li>
+            <li class="node"><span class="dot" aria-hidden="true">✓</span><strong>Validate</strong><small>Totals, dates, vendor</small></li>
+            <li class="node"><span class="dot" aria-hidden="true">≠</span><strong>Block duplicates</strong><small>Invoice no. lookup</small></li>
+            <li class="node"><span class="dot" aria-hidden="true">▦</span><strong>Write the row</strong><small>Google Sheets</small></li>
+          </ol>
+        </div>
+        <div class="log" aria-live="polite"></div>
+        <p class="sample">Sample run with example data, for illustration.</p>
       </div>
     </div>
   </section>
