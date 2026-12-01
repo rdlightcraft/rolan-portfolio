@@ -1,5 +1,7 @@
 # rolan-portfolio
 
+> **Variant B: bold kinetic.** The home page loads `css/kinetic.css` and `js/kinetic.js` (oversized type, marquees, scroll drift, horizontal builds showcase, big cursor). Case pages are unchanged.
+
 Rolan Daniel's portfolio site. Plain HTML, CSS and JavaScript, hosted on Netlify. No framework and no build step.
 
 ## Structure

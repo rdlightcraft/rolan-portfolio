@@ -13,7 +13,7 @@ function loadScript(src) {
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
 }
 
-export function initRun(section, { reduceMotion }) {
+export function initRun(section, { reduceMotion, ensureGsap }) {
   if (!section) return;
   const nodes = [...section.querySelectorAll('.node')];
   const bar = section.querySelector('.bar'), log = section.querySelector('.log'), btn = section.querySelector('.run');
@@ -50,7 +50,8 @@ export function initRun(section, { reduceMotion }) {
     if (st) { st.kill(); st = null; document.body.classList.remove('scrubbing'); }
     if (reduceMotion || !wide.matches) return;
     try {
-      if (!window.ScrollTrigger) { await loadScript('js/vendor/gsap.min.js'); await loadScript('js/vendor/ScrollTrigger.min.js'); }
+      if (ensureGsap) await ensureGsap();
+      else if (!window.ScrollTrigger) { await loadScript('js/vendor/gsap.min.js'); await loadScript('js/vendor/ScrollTrigger.min.js'); }
     } catch { return; }
     if (!wide.matches) return;
     gsap.registerPlugin(ScrollTrigger);
