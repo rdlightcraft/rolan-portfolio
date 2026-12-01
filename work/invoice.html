@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice processing | Rolan Daniel</title>
+<meta name="description" content="Invoice processing: ~30 sec per invoice. Invoices arrive as PDF email attachments and someone has to type each one into a tracker. It is slow, and duplicates and typos are easy to miss.">
+<meta name="theme-color" content="#0E1112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/hero.css">
+<link rel="stylesheet" href="../css/work.css">
+<link rel="stylesheet" href="../css/case.css">
+<script type="module" src="../js/case.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" data-curtain="Rolan Daniel"><i aria-hidden="true"></i>Rolan Daniel</a>
+    <ul class="links"></ul>
+    <a class="btn btn-sm" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="case-hero">
+    <a class="back" href="../#work" data-curtain="Selected builds">← All builds</a>
+    <p class="eyebrow">Automation · Invoices</p>
+    <h1>Invoice processing</h1>
+    <p class="metric">~30 sec per invoice</p>
+  </div>
+  <div class="case-shot"><picture><source type="image/avif" srcset="../assets/img/work/invoice-sm.avif 640w, ../assets/img/work/invoice-lg.avif 1200w" sizes="(max-width: 1240px) 100vw, 1200px"><img src="../assets/img/work/invoice-lg.webp" srcset="../assets/img/work/invoice-sm.webp 640w, ../assets/img/work/invoice-lg.webp 1200w" sizes="(max-width: 1240px) 100vw, 1200px" width="1200" height="596" alt="The n8n invoice workflow: Gmail trigger, PDF extraction, AI check, validation, duplicate lookup and Google Sheets" fetchpriority="high"></picture></div>
+  <div class="case-cols">
+    <section><h2>The problem</h2><p>Invoices arrive as PDF email attachments and someone has to type each one into a tracker. It is slow, and duplicates and typos are easy to miss.</p></section>
+    <section><h2>Built with</h2><div class="tags"><span>n8n</span><span>Gmail</span><span>Google Sheets</span><span>OpenRouter (Gemini 2.5 Flash Lite)</span></div></section>
+    <section><h2>Highlights</h2><ul><li>Duplicate protection by invoice number</li><li>Strict don&#x27;t-guess extraction</li><li>Failure path with labeling and error logging</li><li>Handles several attachments per email</li></ul></section>
+  </div>
+  <div class="case-actions">
+    <a class="btn" href="https://youtu.be/O24KxA6U8BE" target="_blank" rel="noopener">Watch the walkthrough <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn-link" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Want one like this? Book a call</a>
+  </div>
+  <a class="next" href="hiring.html" data-curtain="Hiring assistant"><span class="eyebrow">Next build</span><span class="n">Hiring assistant →</span></a>
+</main>
+</body>
+</html>
