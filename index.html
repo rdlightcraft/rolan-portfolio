@@ -4,22 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rolan Daniel | AI automation builder</title>
-<meta name="description" content="I build AI automations and websites that save small businesses hours every week.">
+<meta name="description" content="I build AI automations, websites and small products that save small businesses hours every week.">
 <meta name="theme-color" content="#0E1112">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/rolan-portrait-480.avif 480w, assets/img/rolan-portrait-760.avif 760w" imagesizes="(max-width: 860px) 270px, 45vw" fetchpriority="high">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<main id="main" class="wrap" style="min-height:100svh;display:grid;place-content:center;gap:1.5rem;text-align:center">
-  <p class="eyebrow">Setup check · new site in progress</p>
-  <h1 style="font-size:var(--step-3)">Ideas in. <em class="accent">Working tools out.</em></h1>
-  <p style="color:var(--muted);max-width:52ch;margin-inline:auto">This page confirms the Signal colours, fonts and Netlify hosting work. The real sections arrive one pull request at a time.</p>
-  <p><a class="btn" href="https://calendly.com/rolancdaniel/30min">Book a call</a></p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#main"><i aria-hidden="true"></i>Rolan Daniel</a>
+    <ul class="links"></ul>
+    <a class="btn btn-sm" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas class="net" id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <picture class="portrait">
+        <source type="image/avif" srcset="assets/img/rolan-portrait-480.avif 480w, assets/img/rolan-portrait-760.avif 760w" sizes="(max-width: 860px) 270px, 45vw">
+        <img src="assets/img/rolan-portrait-760.webp" srcset="assets/img/rolan-portrait-480.webp 480w, assets/img/rolan-portrait-760.webp 760w" sizes="(max-width: 860px) 270px, 45vw" width="760" height="1013" alt="Portrait of Rolan Daniel" fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <p class="eyebrow">AI automation &amp; product builder</p>
+        <h1 id="hero-title">Ideas in. <span class="accent">Working tools out.</span></h1>
+        <p class="lede">I design and build AI automations, websites and small products for small businesses buried in manual work. Invoices, hiring screens, customer replies, and SnapFolio, which turns a CV into a portfolio.</p>
+        <div class="ctas">
+          <a class="btn" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a 30-min call <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="creds">
+          <span>15+ yrs software engineering</span>
+          <span>Enterprise SRE background</span>
+          <span>n8n · APIs · LLMs</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 </body>
 </html>
