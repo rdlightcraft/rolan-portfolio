@@ -5,6 +5,7 @@ import { initRun } from './run.js';
 import { initWipes } from './reveal.js';
 import { initHoverPreviews } from './hover.js';
 import { initCurtain } from './curtain.js';
+import { initRecompose } from './recompose.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -17,3 +18,4 @@ initWipes('.shot.wipe', { reduceMotion });
 initHoverPreviews('[data-prev]');
 
 initCurtain({ reduceMotion });
+initRecompose(document.getElementById('stage'), document.getElementById('stageUrl'), { reduceMotion });
