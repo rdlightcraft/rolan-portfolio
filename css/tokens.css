@@ -1,21 +1,25 @@
-/* Signal palette + type scale. Every colour in the site comes from here. */
+/* Variant D "Sunny Signal": the Signal palette (graphite, copper, teal) on warm paper.
+   Every colour in the site comes from here. */
 :root{
-  --bg:#0E1112; --surface:#161A1C; --chip:#1B2123; --well:#111516;
-  --line:#262C2E; --wire:#2E3638;
-  --ink:#F1F0EC; --muted:#A0A4A3; --faint:#7E8484;
-  --action:#E8955A; --ember:#D9733A;
-  --signal:#3CC6B4; --glow:60,198,180;
+  --bg:#FBF5EC; --surface:#FFFFFF; --chip:#F4E9DA; --well:#F7EEE2; --tint:#FFF0E2;
+  --line:#EBDCC7; --wire:#DDC9AE;
+  --ink:#1E2326; --muted:#545A5C; --faint:#686D6E;
+  --action:#B24D16; --ember:#843910; --action-soft:#FFE1CB;
+  --signal:#11756A; --signal-soft:#D5F1EC; --glow:17,117,106;
+  --graphite:#2A3033;
 
-  --f-display:"Bricolage Grotesque",system-ui,sans-serif;
-  --f-accent:"Instrument Serif",Georgia,serif;
+  --f-display:"Fredoka",system-ui,sans-serif;
+  --f-accent:"Fredoka",system-ui,sans-serif;
+  --f-hand:"Caveat",cursive;
   --f-body:"Geist",system-ui,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,monospace;
 
   --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
   --step-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
   --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.6rem);
-  --step-3:clamp(2.4rem,1.7rem + 3.2vw,4.8rem);
+  --step-3:clamp(2.5rem,1.7rem + 3.4vw,5rem);
 
-  --radius:14px; --gutter:clamp(16px,4vw,48px); --max:1200px;
+  --radius:24px; --gutter:clamp(16px,4vw,48px); --max:1200px;
   --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
