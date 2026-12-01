@@ -1,0 +1,21 @@
+/* Signal palette + type scale. Every colour in the site comes from here. */
+:root{
+  --bg:#0E1112; --surface:#161A1C; --chip:#1B2123; --well:#111516;
+  --line:#262C2E; --wire:#2E3638;
+  --ink:#F1F0EC; --muted:#A0A4A3; --faint:#646A6A;
+  --action:#E8955A; --ember:#D9733A;
+  --signal:#3CC6B4; --glow:60,198,180;
+
+  --f-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-accent:"Instrument Serif",Georgia,serif;
+  --f-body:"Geist",system-ui,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,monospace;
+
+  --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --step-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.6rem);
+  --step-3:clamp(2.4rem,1.7rem + 3.2vw,4.8rem);
+
+  --radius:14px; --gutter:clamp(16px,4vw,48px); --max:1200px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
