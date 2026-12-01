@@ -60,6 +60,7 @@ def page(c, nxt):
 <title>{e(c["title"])} | Rolan Daniel</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0E1112">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
@@ -68,6 +69,7 @@ def page(c, nxt):
 <link rel="stylesheet" href="../css/hero.css">
 <link rel="stylesheet" href="../css/work.css">
 <link rel="stylesheet" href="../css/case.css">
+<link rel="stylesheet" href="../css/about.css">
 <script type="module" src="../js/case.js"></script>
 </head>
 <body>
@@ -98,6 +100,12 @@ def page(c, nxt):
   </div>
   <a class="next" href="{nxt["slug"]}.html" data-curtain="{e(nxt["title"])}"><span class="eyebrow">Next build</span><span class="n">{e(nxt["title"])} →</span></a>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Rolan Daniel · Sta. Rosa, Laguna, PH</span>
+    <span><a href="https://www.linkedin.com/in/rolan-daniel-8a2ba964/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../#privacy">Privacy</a></span>
+  </div>
+</footer>
 </body>
 </html>
 '''

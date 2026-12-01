@@ -19,3 +19,4 @@ initHoverPreviews('[data-prev]');
 
 initCurtain({ reduceMotion });
 initRecompose(document.getElementById('stage'), document.getElementById('stageUrl'), { reduceMotion });
+const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
