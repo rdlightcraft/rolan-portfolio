@@ -23,14 +23,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/rolan-portrait-480.avif 480w, assets/img/rolan-portrait-760.avif 760w" imagesizes="(max-width: 860px) 270px, 45vw" fetchpriority="high">
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/hero.css?v=3">
-<link rel="stylesheet" href="css/run.css?v=3">
-<link rel="stylesheet" href="css/about.css?v=3">
-<link rel="stylesheet" href="css/case.css?v=3">
-<link rel="stylesheet" href="css/kinetic.css?v=3">
-<script type="module" src="js/kinetic.js?v=3"></script>
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/hero.css?v=4">
+<link rel="stylesheet" href="css/run.css?v=4">
+<link rel="stylesheet" href="css/about.css?v=4">
+<link rel="stylesheet" href="css/case.css?v=4">
+<link rel="stylesheet" href="css/kinetic.css?v=4">
+<script type="module" src="js/kinetic.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +52,7 @@
 </header>
 
 <main id="main">
+  <svg class="wire" aria-hidden="true" focusable="false"><path class="wire-base"/><path class="wire-lit"/><g class="wire-nodes"></g><circle class="wire-pulse" r="4"/></svg>
   <section class="hero" aria-labelledby="hero-title">
     <div class="glow" aria-hidden="true"></div>
     <canvas class="net" id="net" aria-hidden="true"></canvas>
@@ -77,8 +78,8 @@
   </section>
 
   <div class="tilt" aria-hidden="true">
-    <div class="marquee m-copper" data-speed="1.1">
-      <div class="track"><div class="item"><span>Automations</span><i>✦</i><span>AI &amp; virtual assistants</span><i>✦</i><span>Website building</span><i>✦</i></div></div>
+    <div class="marquee m-line" data-speed="1.1">
+      <div class="track"><div class="item"><span>Automations</span><i>▸</i><span>AI &amp; virtual assistants</span><i>▸</i><span>Website building</span><i>▸</i></div></div>
     </div>
   </div>
 
@@ -239,8 +240,8 @@
     </div>
   </section>
 
-  <div class="marquee m-outline" data-speed="0.7" data-dir="rev" aria-hidden="true">
-    <div class="track"><div class="item"><span>AI agents</span><i>▸</i><span class="f">n8n · APIs · LLMs</span><i>▸</i><span>Claude · ChatGPT · Grok</span><i>▸</i></div></div>
+  <div class="marquee m-line m-second" data-speed="0.7" data-dir="rev" aria-hidden="true">
+    <div class="track"><div class="item"><span>AI agents</span><i>▸</i><span>n8n · APIs · LLMs</span><i>▸</i><span>Claude · ChatGPT · Grok</span><i>▸</i></div></div>
   </div>
 
   <section class="k-section" id="process" aria-labelledby="process-title">
@@ -278,8 +279,8 @@
   </section>
 
   <section class="k-contact" id="contact" aria-labelledby="contact-title">
-    <div class="marquee m-giant" data-speed="1.4" aria-hidden="true">
-      <div class="track"><div class="item"><span>Let's build</span><i>✦</i><span class="accent">something that runs</span><i>✦</i></div></div>
+    <div class="marquee m-line m-giant" data-speed="1" aria-hidden="true">
+      <div class="track"><div class="item"><span>Let's build</span><i>▸</i><span>something that runs</span><i>▸</i></div></div>
     </div>
     <div class="wrap cta-grid">
       <div>

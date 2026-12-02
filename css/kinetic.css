@@ -36,22 +36,21 @@ html,body{overflow-x:clip}
 .hero h1{letter-spacing:-.035em}
 .hero [data-drift]{will-change:transform}
 
-/* ---------- marquees ---------- */
-.tilt{overflow:hidden}
+/* ---------- marquees: quiet outlined strips ----------
+   Thin grey outline type, small copper ▸, hairlines, see-through with a light blur, ends fade out.
+   The first strip leans 2° and overlaps the bottom of the hero. */
+.tilt{position:relative;z-index:2;margin-top:clamp(-44px,-3vw,-20px);transform:rotate(-2deg)}
 .marquee{overflow:hidden;user-select:none;-webkit-user-select:none}
 .marquee .track{display:flex;width:max-content;will-change:transform}
-.marquee .item{display:flex;align-items:center;gap:.45em;padding-right:.45em;white-space:nowrap;font:700 clamp(1.15rem,2.4vw,2rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.035em}
-.marquee .item i{font-style:normal;font-size:.55em}
-.m-copper{color:color-mix(in srgb,var(--action) 65%,var(--bg));padding-block:clamp(14px,1.8vw,22px);border-block:1px solid var(--line)}
-.m-copper .item i{color:color-mix(in srgb,var(--action) 35%,var(--bg))}
-.m-outline{padding-block:clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line)}
-.m-outline .item{color:transparent;-webkit-text-stroke:1px var(--faint)}
-.m-outline .item .f{color:color-mix(in srgb,var(--signal) 75%,var(--bg));-webkit-text-stroke:0}
-.m-outline .item i{color:color-mix(in srgb,var(--action) 45%,var(--bg));-webkit-text-stroke:0}
-.m-giant{padding-block:clamp(16px,3vw,40px)}
-.m-giant .item{font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--wire)}
-.m-giant .item .accent{font-family:var(--f-accent);font-weight:400;text-transform:none;font-size:1.05em;color:color-mix(in srgb,var(--signal) 65%,var(--bg));-webkit-text-stroke:0;letter-spacing:-.03em}
-.m-giant .item i{color:color-mix(in srgb,var(--action) 40%,var(--bg));-webkit-text-stroke:0}
+.marquee .item{display:flex;align-items:center;gap:.6em;padding-right:.6em;white-space:nowrap;font:700 clamp(1.3rem,2.6vw,2.2rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.marquee .item i{font-style:normal}
+.m-line{padding-block:clamp(14px,1.6vw,20px);border-block:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
+.m-line .item{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--muted) 70%,var(--bg))}
+.m-line .item i{color:color-mix(in srgb,var(--action) 70%,var(--bg));-webkit-text-stroke:0;font-size:.42em}
+.m-second{margin-block:clamp(24px,4vw,56px)}
+.m-giant .item{font-size:clamp(2rem,5.2vw,4.4rem);letter-spacing:0}
 
 /* ---------- section scaffolding ---------- */
 .k-section{padding-block:clamp(88px,12vw,160px)}
@@ -142,6 +141,24 @@ html,body{overflow-x:clip}
   @keyframes snapUp{from{transform:translateY(75%)}}
   @keyframes breathe{50%{transform:scale(1.015,1.025)}}
 }
+
+/* ---------- section headings fill from outline to solid as they reach mid-screen ---------- */
+.k-title{--stroke:color-mix(in srgb,var(--ink) 60%,var(--bg))}
+.k-title .accent{--stroke:color-mix(in srgb,var(--signal) 70%,var(--bg))}
+.fillable .w>span{color:transparent;-webkit-text-stroke:1px var(--stroke);transition:color .6s var(--ease),-webkit-text-stroke-color .6s}
+.fillable .w.f>span{color:inherit;-webkit-text-stroke-color:transparent}
+
+/* ---------- the copper wire down the left edge (desktop) ---------- */
+#main{position:relative;isolation:isolate}
+.wire{position:absolute;z-index:-1;left:0;top:0;width:100%;pointer-events:none;overflow:visible;display:none}
+.has-wire .wire{display:block}
+.wire path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire-base{stroke:var(--wire);stroke-width:1}
+.wire-lit{stroke:var(--action);stroke-width:1.5;filter:drop-shadow(0 0 4px rgba(var(--ember-rgb),.6))}
+.wire-nodes circle{fill:var(--bg);stroke:var(--wire);stroke-width:1.5;transition:stroke .4s,fill .4s}
+.wire-nodes circle.on{stroke:var(--action);fill:var(--action)}
+.wire-pulse{fill:var(--action);filter:drop-shadow(0 0 8px rgba(var(--ember-rgb),.95))}
+.cta-book .btn-cta.lit{box-shadow:0 0 0 6px rgba(var(--ember-rgb),.22),0 0 46px -6px rgba(var(--ember-rgb),.95);transition:box-shadow .6s var(--ease)}
 
 /* ---------- build metrics count up ---------- */
 .count{font-variant-numeric:tabular-nums}
