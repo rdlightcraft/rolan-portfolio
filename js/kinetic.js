@@ -1,6 +1,8 @@
-// Variant B entry point: bold kinetic.
-// One rAF loop drives the light effects (hero drift, marquees, process rows, word light-up, cursor).
+// Home page entry point: the Signal hero from PR 9 with the kinetic motion layer.
+// One rAF loop drives the light effects (hero drift, marquees, process rows, word light-up).
+// No custom cursor: the normal pointer stays. Magnetic buttons only for a real mouse.
 // GSAP + ScrollTrigger load only on wide screens with motion, for the two pinned sections.
+import { initNetwork } from './net.js';
 import { initSplit } from './split.js';
 import { initRun } from './run.js';
 import { initCurtain } from './curtain.js';
@@ -16,7 +18,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = t => 1 - Math.pow(1 - t, 3);
 
-initSplit('main h2', { reduceMotion: reduce });
+initNetwork($('#net'), { reduceMotion: reduce });
+initSplit('main h1, main h2', { reduceMotion: reduce });
 initCurtain({ reduceMotion: reduce });
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
@@ -113,15 +116,14 @@ if (!reduce) {
   addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; marquees.forEach(o => { o.w = o.fill(); }); });
 
   // Hero rows drift apart as the hero scrolls away.
-  const hero = $('.k-hero'), rows = $$('.mega .row');
+  const hero = $('.hero'), rows = $$('.hero [data-drift]');
   // Process rows slide in from alternate sides.
   const steps = $$('.kproc li');
   // About statement lights up word by word.
   const lit = $('.litup'); let words = [], litN = -1;
   if (lit) {
     const keys = /^(hold|validated|handled|maintain)/i;
-    lit.setAttribute('aria-label', lit.textContent);
-    lit.innerHTML = lit.textContent.split(/\s+/).map(w => `<span class="lw${keys.test(w) ? ' hi' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+    lit.innerHTML = lit.textContent.split(/\s+/).map(w => `<span class="lw${keys.test(w) ? ' hi' : ''}">${w}</span>`).join(' ');
     words = $$('.lw', lit);
   }
   const wordmark = $('.wordmark');
@@ -142,7 +144,7 @@ if (!reduce) {
     }
 
     const hp = clamp(y / (hero.offsetHeight || vh), 0, 1.2);
-    rows.forEach(r => { r.style.transform = `translate3d(${(+r.dataset.drift) * hp * 22}vw,0,0)`; });
+    rows.forEach(r => { r.style.transform = `translate3d(${(+r.dataset.drift) * hp * 8}vw,0,0)`; });
 
     for (const li of steps) {
       const r = li.getBoundingClientRect();
@@ -164,40 +166,11 @@ if (!reduce) {
       if (r.top < vh) wordmark.style.transform = `translate3d(${-clamp((vh - r.top) / vh, 0, 1) * 6}vw,${12 - clamp((vh - r.top) / r.height, 0, 1) * 12}%,0)`;
     }
 
-    if (cursorTick) cursorTick();
     requestAnimationFrame(frame);
   }
 
-  // Big cursor + magnetic buttons, only for a real mouse.
-  let cursorTick = null;
+  // Magnetic buttons, only for a real mouse.
   if (finePointer) {
-    const c = document.createElement('div');
-    c.className = 'cursor out'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = '<span class="c-ring"><b></b></span><span class="c-dot"></span>';
-    document.body.append(c); root.classList.add('has-cursor');
-    const ring = $('.c-ring', c), dot = $('.c-dot', c), label = $('b', c);
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY; c.classList.remove('out');
-      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => c.classList.add('out'));
-    addEventListener('pointerdown', () => c.classList.add('down'));
-    addEventListener('pointerup', () => c.classList.remove('down'));
-    document.addEventListener('pointerover', e => {
-      const t = e.target;
-      const lab = t.closest('[data-cursor]');
-      const text = !lab && t.closest('input, textarea');
-      const link = !lab && !text && t.closest('a, button, .menu-btn');
-      c.classList.toggle('label', !!lab); c.classList.toggle('text', !!text); c.classList.toggle('link', !!link);
-      if (lab) label.textContent = lab.dataset.cursor;
-    });
-    cursorTick = () => {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    };
-
     for (const el of $$('.magnetic')) {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();

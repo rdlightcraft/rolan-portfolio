@@ -3,7 +3,7 @@
   --bg:#0E1112; --surface:#161A1C; --chip:#1B2123; --well:#111516;
   --line:#262C2E; --wire:#2E3638;
   --ink:#F1F0EC; --muted:#A0A4A3; --faint:#7E8484;
-  --action:#E8955A; --ember:#D9733A;
+  --action:#F47B2A; --action-hi:#FF9147; --ember:#C4561A; --ember-rgb:244,123,42;
   --signal:#3CC6B4; --glow:60,198,180;
 
   --f-display:"Bricolage Grotesque",system-ui,sans-serif;

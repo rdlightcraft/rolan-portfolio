@@ -1,6 +1,6 @@
 # rolan-portfolio
 
-> **Variant B: bold kinetic.** The home page loads `css/kinetic.css` and `js/kinetic.js` (oversized type, marquees, scroll drift, horizontal builds showcase, big cursor). Case pages are unchanged. Draft PR #12 targets `main` only so Netlify builds a deploy preview; do not merge it as is.
+> **Signal hero + kinetic motion.** The home page keeps the Signal hero from PR 9 (portrait, live workflow network) and loads `css/kinetic.css` and `js/kinetic.js` for the motion: marquees, scroll drift, the pinned sideways builds row, magnetic buttons and big-type reveals. No custom cursor. Case pages are unchanged. This draft PR targets `main` only so Netlify builds a deploy preview; do not merge it without Rolan's go-ahead.
 
 Rolan Daniel's portfolio site. Plain HTML, CSS and JavaScript, hosted on Netlify. No framework and no build step.
 
