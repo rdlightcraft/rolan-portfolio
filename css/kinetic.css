@@ -37,20 +37,21 @@ html,body{overflow-x:clip}
 .hero [data-drift]{will-change:transform}
 
 /* ---------- marquees ---------- */
-.tilt{overflow:hidden;padding-block:3vw;margin-block:-1vw}
+.tilt{overflow:hidden}
 .marquee{overflow:hidden;user-select:none;-webkit-user-select:none}
 .marquee .track{display:flex;width:max-content;will-change:transform}
-.marquee .item{display:flex;align-items:center;gap:.45em;padding-right:.45em;white-space:nowrap;font:800 clamp(2rem,6vw,5.4rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.035em}
+.marquee .item{display:flex;align-items:center;gap:.45em;padding-right:.45em;white-space:nowrap;font:700 clamp(1.15rem,2.4vw,2rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.035em}
 .marquee .item i{font-style:normal;font-size:.55em}
-.m-copper{background:var(--action);color:var(--bg);padding-block:clamp(14px,1.6vw,22px);transform:rotate(-2.2deg) scale(1.04)}
-.m-outline{padding-block:clamp(18px,3vw,36px);border-block:1px solid var(--line)}
-.m-outline .item{color:transparent;-webkit-text-stroke:1.5px var(--faint)}
-.m-outline .item .f{color:var(--signal);-webkit-text-stroke:0}
-.m-outline .item i{color:var(--action);-webkit-text-stroke:0}
+.m-copper{color:color-mix(in srgb,var(--action) 65%,var(--bg));padding-block:clamp(14px,1.8vw,22px);border-block:1px solid var(--line)}
+.m-copper .item i{color:color-mix(in srgb,var(--action) 35%,var(--bg))}
+.m-outline{padding-block:clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line)}
+.m-outline .item{color:transparent;-webkit-text-stroke:1px var(--faint)}
+.m-outline .item .f{color:color-mix(in srgb,var(--signal) 75%,var(--bg));-webkit-text-stroke:0}
+.m-outline .item i{color:color-mix(in srgb,var(--action) 45%,var(--bg));-webkit-text-stroke:0}
 .m-giant{padding-block:clamp(16px,3vw,40px)}
-.m-giant .item{font-size:clamp(3.6rem,13vw,13rem);letter-spacing:-.05em}
-.m-giant .item .accent{font-family:var(--f-accent);font-weight:400;text-transform:none;font-size:1.05em;color:var(--signal);letter-spacing:-.03em}
-.m-giant .item i{color:var(--action)}
+.m-giant .item{font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--wire)}
+.m-giant .item .accent{font-family:var(--f-accent);font-weight:400;text-transform:none;font-size:1.05em;color:color-mix(in srgb,var(--signal) 65%,var(--bg));-webkit-text-stroke:0;letter-spacing:-.03em}
+.m-giant .item i{color:color-mix(in srgb,var(--action) 40%,var(--bg));-webkit-text-stroke:0}
 
 /* ---------- section scaffolding ---------- */
 .k-section{padding-block:clamp(88px,12vw,160px)}
@@ -62,7 +63,7 @@ html,body{overflow-x:clip}
 /* ---------- services: giant rows that flood copper on hover ---------- */
 .svc-k{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .svc-row{position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
-.svc-row::before{content:"";position:absolute;inset:0 calc(-1 * var(--gutter));z-index:-1;background:var(--action);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.svc-row::before{content:"";position:absolute;inset:0 calc(-1 * var(--gutter));z-index:-1;background:rgba(var(--ember-rgb),.07);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
 .svc-in{display:grid;grid-template-columns:4rem minmax(0,1.5fr) minmax(0,1fr);gap:16px 32px;align-items:start;padding-block:clamp(28px,4vw,52px)}
 .svc-num{font:500 .9rem/1 var(--f-mono);color:var(--action);padding-top:.9em;transition:color .3s}
 .svc-row h3{font:800 clamp(2.2rem,6vw,5.6rem)/.88 var(--f-display);text-transform:uppercase;letter-spacing:-.045em;transition:transform .55s var(--ease),color .3s}
@@ -77,11 +78,7 @@ html,body{overflow-x:clip}
 .svc-links a:hover span{transform:translateX(4px)}
 @media (hover:hover){
   .svc-row:hover::before,.svc-row:focus-within::before{transform:scaleY(1)}
-  .svc-row:hover h3,.svc-row:focus-within h3{transform:translateX(.12em);color:var(--bg)}
-  .svc-row:hover :is(.svc-num,.svc-body p,.svc-links a,.svc-links span),
-  .svc-row:focus-within :is(.svc-num,.svc-body p,.svc-links a,.svc-links span){color:var(--bg)}
-  .svc-row:hover .svc-links a,.svc-row:focus-within .svc-links a{border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
-  .svc-row :focus-visible{outline-color:var(--bg)}
+  .svc-row:hover h3,.svc-row:focus-within h3{transform:translateX(.08em);color:var(--action)}
 }
 
 /* ---------- selected builds: horizontal showcase ---------- */
@@ -153,35 +150,48 @@ html,body{overflow-x:clip}
 .scrollbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
 .scrollbar i{display:block;height:100%;background:var(--action);box-shadow:0 0 10px rgba(var(--ember-rgb),.7);transform:scaleX(0);transform-origin:left}
 
-/* ---------- hero opening sequence (~2s). .intro is only set when motion is allowed. ---------- */
-.intro .nav{animation:navIn .9s var(--ease) .15s backwards}
-.intro .glow{animation:bloom 1.8s var(--ease) backwards}
-.intro .net{animation:fadeIn .4s linear .2s backwards}
-.intro .portrait{animation:wipeUp 1.35s cubic-bezier(.7,0,.2,1) .15s backwards}
-.intro .portrait img{animation:settle 1.9s var(--ease) .15s backwards}
+/* ---------- hero opening sequence (~2.2s). .intro is only set when motion is allowed. ----------
+   The photo is the opening shot: it is painted from the first frame as a dark silhouette (so it still
+   counts as loaded early), then the lights come on. Everything else is timed off it. */
+.intro .glow{transform-origin:62% 38%;animation:bloom 1.4s var(--ease) backwards}
+.intro .net{animation:fadeIn .5s linear .1s backwards}
+.intro .portrait img{animation:lightsOn 1.25s cubic-bezier(.45,0,.2,1) .3s backwards}
 .intro .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
-  background:linear-gradient(to top,transparent 0 40%,rgba(var(--ember-rgb),.55) 50%,transparent 60% 100%) 0 0/100% 300% no-repeat;
-  -webkit-mask-image:radial-gradient(60% 55% at 50% 45%,#000,transparent 75%);mask-image:radial-gradient(60% 55% at 50% 45%,#000,transparent 75%);
-  animation:sweep 1.5s cubic-bezier(.5,0,.3,1) .45s both}
-.intro .hero .eyebrow{animation:typeOn .7s steps(28,end) .5s backwards}
+  background:linear-gradient(to top,transparent 0 38%,rgba(var(--ember-rgb),.5) 50%,transparent 62% 100%) 0 0/100% 320% no-repeat;
+  -webkit-mask-image:radial-gradient(58% 60% at 50% 45%,#000,transparent 78%);mask-image:radial-gradient(58% 60% at 50% 45%,#000,transparent 78%);
+  animation:sweep 1.1s cubic-bezier(.5,0,.3,1) .3s both}
+.intro .hero h1{animation:fromEdge .85s cubic-bezier(.7,0,.2,1) .6s backwards}
+.intro .hero h1 .accent{animation:shimmerUp .9s var(--ease) 1s backwards}
+.intro .hero .eyebrow{animation:typeOn .6s steps(28,end) 1s backwards}
 .intro .hero .lede{animation:fadeUp .8s var(--ease) 1.3s backwards}
-.intro .hero .btn-cta{animation:pop .7s cubic-bezier(.3,1.6,.5,1) 1.5s backwards,ring 1.1s ease-out 2.15s}
-.intro .hero .btn-link{animation:fadeUp .7s var(--ease) 1.65s backwards}
-.intro .hero .creds{animation:line .8s var(--ease) 1.7s backwards}
+.intro .hero .btn-cta{animation:pop .65s cubic-bezier(.3,1.5,.5,1) 1.5s backwards,ring 1.1s ease-out 2s}
+.intro .hero .btn-link{animation:fadeUp .7s var(--ease) 1.6s backwards}
+.intro .hero .creds{animation:line .8s var(--ease) 1.75s backwards}
 .intro .hero .creds span{animation:fadeUp .6s var(--ease) backwards}
 .intro .hero .creds span:nth-child(1){animation-delay:1.8s}
 .intro .hero .creds span:nth-child(2){animation-delay:1.92s}
+.intro .nav{animation:navIn .7s var(--ease) 1.8s backwards}
+/* after the intro: the photo follows the mouse by a few pixels (set by js) */
+.portrait img{translate:var(--px,0) var(--py,0);transition:translate .9s var(--ease)}
 @keyframes navIn{from{transform:translateY(-100%);opacity:0}}
-@keyframes bloom{from{transform:scale(.3);opacity:0}}
+@keyframes bloom{from{transform:scale(.25);opacity:0}}
 @keyframes fadeIn{from{opacity:0}}
-@keyframes wipeUp{from{clip-path:inset(38% 0 0 0)}to{clip-path:inset(0)}}
-@keyframes settle{from{transform:scale(1.14) translateY(4%)}}
+@keyframes lightsOn{from{filter:brightness(.12) saturate(.4) blur(6px);transform:scale(1.12) translateY(3%)}
+  55%{filter:brightness(.8) saturate(.9) blur(1px)}to{filter:none;transform:none}}
 @keyframes sweep{from{background-position:0 100%;opacity:1}to{background-position:0 0;opacity:0}}
+@keyframes fromEdge{from{clip-path:inset(-20% 100% -20% 0);transform:translateX(-8%)}to{clip-path:inset(-20% -10% -20% 0);transform:none}}
+@keyframes shimmerUp{from{opacity:0;transform:translateY(.35em);text-shadow:0 0 28px rgba(var(--glow),.9)}to{text-shadow:0 0 0 rgba(var(--glow),0)}}
 @keyframes typeOn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
-@keyframes pop{from{opacity:0;transform:scale(.8)}}
-@keyframes ring{from{box-shadow:0 0 0 0 rgba(var(--ember-rgb),.65),0 14px 36px -12px rgba(var(--ember-rgb),.75)}to{box-shadow:0 0 0 22px rgba(var(--ember-rgb),0),0 14px 36px -12px rgba(var(--ember-rgb),.75)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(var(--ember-rgb),.6),0 14px 36px -12px rgba(var(--ember-rgb),.75)}to{box-shadow:0 0 0 20px rgba(var(--ember-rgb),0),0 14px 36px -12px rgba(var(--ember-rgb),.75)}}
 @keyframes line{from{border-top-color:transparent}}
+@keyframes riseIn{from{opacity:0;transform:translateY(.4em)}}
+@media (max-width:860px){
+  .intro .hero h1{animation:riseIn .8s var(--ease) .7s backwards}
+  .intro .portrait img{animation-duration:1.05s}
+  .intro .nav{animation-delay:1.5s}
+}
 
 /* ---------- watch one run: louder bench ---------- */
 #run .bench{border-radius:24px}

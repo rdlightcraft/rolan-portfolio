@@ -21,10 +21,10 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 // Opening sequence (~2s, CSS in kinetic.css): glow blooms, wires draw in, portrait wipes up,
 // eyebrow types on, headline rises, then copy, Book a call and credentials. Off for reduced motion.
 if (!reduce) root.classList.add('intro');
-const net = initNetwork($('#net'), { reduceMotion: reduce, intro: !reduce });
-initSplit('main h1, main h2', { reduceMotion: reduce });
-// The headline waits for the portrait and eyebrow before its words rise.
-$$('.hero h1 .w > span').forEach(sp => { sp.style.animationDelay = (parseFloat(sp.style.animationDelay) || 0) + 700 + 'ms'; });
+const portrait = $('.hero .portrait');
+const net = initNetwork($('#net'), { reduceMotion: reduce, intro: !reduce, from: portrait });
+// The hero headline is choreographed in CSS with the photo; section headings keep the word reveal.
+initSplit('main h2', { reduceMotion: reduce });
 
 // Book a call in the hero: hovering it sends copper pulses down the wires toward it.
 const heroCta = $('.hero .btn-cta');
@@ -33,6 +33,15 @@ if (net && heroCta) {
   heroCta.addEventListener('focus', () => net.focus(heroCta));
   heroCta.addEventListener('pointerleave', () => net.release());
   heroCta.addEventListener('blur', () => net.release());
+  // End of the intro: one burst of pulses from the photo to the button, timed with its ring.
+  if (!reduce) setTimeout(() => { if (!heroCta.matches(':hover')) { net.focus(heroCta); setTimeout(() => { if (!heroCta.matches(':hover')) net.release(); }, 900); } }, 1950);
+}
+
+// After the intro the photo follows a real mouse by a few pixels.
+if (!reduce && finePointer && portrait) {
+  const heroEl = $('.hero'), img = $('img', portrait);
+  heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); img.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * -10 + 'px'); img.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * -8 + 'px'); });
+  heroEl.addEventListener('pointerleave', () => { img.style.setProperty('--px', '0px'); img.style.setProperty('--py', '0px'); });
 }
 
 // Scroll progress: a thin copper line under the nav.
@@ -173,11 +182,11 @@ if (!reduce) {
     const dy = y - lastY; lastY = y;
     vel += (dy - vel) * 0.2;
     if (Math.abs(dy) > 0.5) dirSign = dy > 0 ? 1 : -1;
-    skew += (clamp(-vel * 0.35, -10, 10) - skew) * 0.15;
+    skew += (clamp(-vel * 0.08, -2, 2) - skew) * 0.15;
 
     for (const o of marquees) {
       if (!o.on) continue;
-      o.x += o.dir * dirSign * (o.speed + Math.min(Math.abs(vel) * 0.25, 18));
+      o.x += o.dir * dirSign * (o.speed * 0.6 + Math.min(Math.abs(vel) * 0.08, 4));
       if (o.x <= -o.w) o.x += o.w; else if (o.x > 0) o.x -= o.w;
       o.tr.style.transform = `translate3d(${o.x}px,0,0) skewX(${skew}deg)`;
     }

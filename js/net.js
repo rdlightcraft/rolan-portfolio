@@ -1,7 +1,7 @@
 // Hero: a live workflow network. Nodes drift toward the cursor, pulses travel the wires.
 // Canvas 2D only; pauses when the hero is off screen; draws one still frame for reduced motion.
 // intro: wires draw themselves in on first load. focus(el): pulses rush toward that element (Book a call hover).
-export function initNetwork(cv, { reduceMotion, intro = false }) {
+export function initNetwork(cv, { reduceMotion, intro = false, from = null }) {
   if (!cv || !cv.getContext) return null;
   const ctx = cv.getContext('2d');
   const hero = cv.closest('.hero') || cv.parentElement;
@@ -9,6 +9,8 @@ export function initNetwork(cv, { reduceMotion, intro = false }) {
   const mouse = { x: -999, y: -999 };
   const t0 = performance.now(), introOn = intro && !reduceMotion;
   let target = null; // {x,y} the pulses head for while the CTA is hovered
+  let ox = 0, oy = 0, omax = 1; // intro origin (centre of the photo) and the farthest point from it
+  const delayAt = (x, y) => (Math.hypot(x - ox, y - oy) / omax) * 900;
   const cs = getComputedStyle(document.documentElement);
   const col = { sig: cs.getPropertyValue('--signal').trim(), act: cs.getPropertyValue('--action').trim(), line: cs.getPropertyValue('--wire').trim() };
 
@@ -23,17 +25,21 @@ export function initNetwork(cv, { reduceMotion, intro = false }) {
       for (let k = 0; k < 2; k++) if (a < near[k][0]) edges.push([a, near[k][0]]);
     }
     pulses = [];
+    const c = cv.getBoundingClientRect(), f = from && from.getBoundingClientRect();
+    ox = f ? f.left + f.width / 2 - c.left : 0; oy = f ? f.top + f.height * .4 - c.top : H / 2;
+    omax = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy)) || 1;
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = 1; ctx.strokeStyle = col.line; ctx.globalAlpha = .9;
-    // Intro: each wire grows from its first node, staggered left to right over ~1.6s.
+    // Intro: wires grow outward from the photo, nearest first, over ~1.6s.
     const el = introOn ? performance.now() - t0 - 250 : 1e9;
     for (const [a, b] of edges) {
       const p = pts[a], q = pts[b];
-      const k = Math.min(1, Math.max(0, (el - (Math.min(p.ox, q.ox) / (W || 1)) * 900) / 700));
+      const [s0, s1] = delayAt(p.ox, p.oy) <= delayAt(q.ox, q.oy) ? [p, q] : [q, p];
+      const k = Math.min(1, Math.max(0, (el - delayAt(s0.ox, s0.oy)) / 700));
       if (k <= 0) continue;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + (q.x - p.x) * k, p.y + (q.y - p.y) * k); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s0.x + (s1.x - s0.x) * k, s0.y + (s1.y - s0.y) * k); ctx.stroke();
     }
     for (const u of pulses) {
       const p = pts[u.e[0]], q = pts[u.e[1]];
@@ -42,7 +48,7 @@ export function initNetwork(cv, { reduceMotion, intro = false }) {
     }
     for (const p of pts) {
       const d = Math.hypot(p.x - mouse.x, p.y - mouse.y), near = d < 160;
-      if (el < (p.ox / (W || 1)) * 900) continue;
+      if (el < delayAt(p.ox, p.oy)) continue;
       ctx.globalAlpha = near ? 1 : .55; ctx.fillStyle = near ? col.sig : col.line;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r + (near ? 1 : 0), 0, 6.3); ctx.fill();
       if (d < 120) { ctx.globalAlpha = (1 - d / 120) * .6; ctx.strokeStyle = col.sig; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); ctx.strokeStyle = col.line; }
