@@ -1,0 +1,30 @@
+/* case study pages */
+.case-hero{padding-block:clamp(40px,7vw,88px) 32px;display:grid;gap:18px}
+.back{justify-self:start;font:500 .86rem/1 var(--f-mono);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;transition:border-color .3s}
+.back:hover{border-color:var(--signal)}
+.case-hero h1{font-size:var(--step-3);font-weight:800}
+.case-hero .metric{font:600 var(--step-1)/1.2 var(--f-display);color:var(--signal)}
+.case-shot{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(80% 90% at 0% 100%,rgba(var(--glow),.22),transparent 60%),var(--well);aspect-ratio:21/9;display:grid;place-items:center}
+.case-shot picture{position:absolute;inset:0}
+.case-shot img{width:100%;height:100%;object-fit:contain;padding:clamp(12px,3vw,32px)}
+.case-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:56px}
+.case-cols h2{font:500 .82rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--action);margin-bottom:16px}
+.case-cols p{color:var(--muted)}
+.case-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
+.case-cols li{padding-left:1.2em;position:relative}
+.case-cols li::before{content:"▸";position:absolute;left:0;color:var(--signal)}
+.case-cols .tags{margin-top:0}
+.case-actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.next{display:grid;gap:10px;padding-block:48px 96px;text-decoration:none}
+.next .n{font:800 clamp(2rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.025em;transition:color .3s}
+.next:hover .n{color:var(--signal)}
+@media (max-width:860px){.case-cols{grid-template-columns:1fr;gap:32px;padding-block:40px}.case-shot{aspect-ratio:16/10}}
+
+/* page-transition curtain (js/curtain.js) */
+.curtain{position:fixed;inset:0;z-index:50;background:var(--signal);transform:scaleY(0);transform-origin:bottom;pointer-events:none;display:grid;place-items:center}
+.curtain span{font:800 clamp(1.6rem,4vw,3rem)/1 var(--f-display);color:var(--bg);letter-spacing:-.02em;opacity:0;transition:opacity .2s}
+.curtain.cover{transition:transform .55s cubic-bezier(.76,0,.24,1);transform:scaleY(1)}
+.curtain.cover span,.curtain.held span{opacity:1}
+.curtain.held{transform:scaleY(1);transform-origin:top}
+.curtain.lift{transition:transform .55s cubic-bezier(.76,0,.24,1);transform:scaleY(0);transform-origin:top}
+.curtain.lift span{opacity:0}
