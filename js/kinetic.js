@@ -2,10 +2,10 @@
 // One rAF loop drives the light effects (hero drift, marquees, process rows, word light-up).
 // No custom cursor: the normal pointer stays. Magnetic buttons only for a real mouse.
 // GSAP + ScrollTrigger load only on wide screens with motion, for the two pinned sections.
-import { initNetwork } from './net.js';
-import { initSplit } from './split.js';
-import { initRun } from './run.js';
-import { initCurtain } from './curtain.js';
+import { initNetwork } from './net.js?v=3';
+import { initSplit } from './split.js?v=3';
+import { initRun } from './run.js?v=3';
+import { initCurtain } from './curtain.js?v=3';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
