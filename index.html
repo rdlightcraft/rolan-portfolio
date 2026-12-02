@@ -23,14 +23,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/rolan-portrait-480.avif 480w, assets/img/rolan-portrait-760.avif 760w" imagesizes="(max-width: 860px) 270px, 45vw" fetchpriority="high">
-<link rel="stylesheet" href="css/tokens.css?v=4">
-<link rel="stylesheet" href="css/base.css?v=4">
-<link rel="stylesheet" href="css/hero.css?v=4">
-<link rel="stylesheet" href="css/run.css?v=4">
-<link rel="stylesheet" href="css/about.css?v=4">
-<link rel="stylesheet" href="css/case.css?v=4">
-<link rel="stylesheet" href="css/kinetic.css?v=4">
-<script type="module" src="js/kinetic.js?v=4"></script>
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/hero.css?v=5">
+<link rel="stylesheet" href="css/run.css?v=5">
+<link rel="stylesheet" href="css/about.css?v=5">
+<link rel="stylesheet" href="css/case.css?v=5">
+<link rel="stylesheet" href="css/kinetic.css?v=5">
+<script type="module" src="js/kinetic.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,6 @@
 </header>
 
 <main id="main">
-  <svg class="wire" aria-hidden="true" focusable="false"><path class="wire-base"/><path class="wire-lit"/><g class="wire-nodes"></g><circle class="wire-pulse" r="4"/></svg>
   <section class="hero" aria-labelledby="hero-title">
     <div class="glow" aria-hidden="true"></div>
     <canvas class="net" id="net" aria-hidden="true"></canvas>
@@ -90,65 +89,51 @@
         <h2 id="services-title" class="k-title">Three things. <span class="accent">Built properly.</span></h2>
       </div>
       <ol class="svc-k">
-        <li class="svc-row">
-          <div class="svc-in">
-            <span class="svc-num">01</span>
-            <h3>Automations</h3>
-            <div class="svc-body">
-              <p>Built around the tools you already use, with checks that stop bad data before it lands.</p>
-              <ul class="svc-links">
-                <li><a href="work/invoice.html" data-curtain="Invoice processing">Invoice and document automation <span aria-hidden="true">→</span></a></li>
-                <li><a href="work/hiring.html" data-curtain="Hiring assistant">Hiring and resume screening <span aria-hidden="true">→</span></a></li>
-                <li><span>Lead capture and CRM</span></li>
-              </ul>
-            </div>
-          </div>
+        <li class="svc-card">
+          <svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H13a3 3 0 0 1 3 3v6.5"/><path d="m13.5 13 2.5 2.5 2.5-2.5"/></svg>
+          <h3>Automations</h3>
+          <p>Built around the tools you already use, with checks that stop bad data before it lands.</p>
+          <p class="svc-out"><span>Example</span>Invoice emails logged in ~30 sec each, duplicates blocked.</p>
+          <ul class="svc-links">
+            <li><a href="work/invoice.html" data-curtain="Invoice processing">Invoice and document automation <span aria-hidden="true">→</span></a></li>
+            <li><a href="work/hiring.html" data-curtain="Hiring assistant">Hiring and resume screening <span aria-hidden="true">→</span></a></li>
+            <li><span>Lead capture and CRM</span></li>
+          </ul>
         </li>
-        <li class="svc-row">
-          <div class="svc-in">
-            <span class="svc-num">02</span>
-            <h3>AI &amp; virtual assistants</h3>
-            <div class="svc-body">
-              <p>An assistant that answers customers, books calls and sorts your inbox, around the clock.</p>
-              <ul class="svc-links">
-                <li><a href="work/shop.html" data-curtain="Shop assistant">AI virtual assistants <span aria-hidden="true">→</span></a></li>
-                <li><a href="work/snapfolio.html" data-curtain="SnapFolio">AI products and prototypes <span aria-hidden="true">→</span></a></li>
-              </ul>
-            </div>
-          </div>
+        <li class="svc-card">
+          <svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/><path d="M12 7.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
+          <h3>AI &amp; virtual assistants</h3>
+          <p>An assistant that answers customers, books calls and sorts your inbox, around the clock.</p>
+          <p class="svc-out"><span>Example</span>A shop's Messenger questions answered in seconds, from its own stock list.</p>
+          <ul class="svc-links">
+            <li><a href="work/shop.html" data-curtain="Shop assistant">AI virtual assistants <span aria-hidden="true">→</span></a></li>
+            <li><a href="work/snapfolio.html" data-curtain="SnapFolio">AI products and prototypes <span aria-hidden="true">→</span></a></li>
+          </ul>
         </li>
-        <li class="svc-row" id="websites">
-          <div class="svc-in">
-            <span class="svc-num">03</span>
-            <h3>Website building</h3>
-            <div class="svc-body">
-              <p>Portfolio and business sites with real motion, built and launched. Fast, accessible, and yours to keep. You're scrolling the demo.</p>
-              <ul class="svc-links">
-                <li><span>Direction: three visual concepts, one you pick</span></li>
-                <li><span>Build: hand-built HTML, CSS and JavaScript</span></li>
-                <li><span>Motion, with a calm version for people who turn it off</span></li>
-                <li><span>Launch on Netlify or Vercel, on your domain</span></li>
-              </ul>
-            </div>
-          </div>
+        <li class="svc-card" id="websites">
+          <svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m9 13-2 2 2 2M15 13l2 2-2 2"/></svg>
+          <h3>Website building</h3>
+          <p>Portfolio and business sites with real motion, built and launched. Fast, accessible, and yours to keep.</p>
+          <p class="svc-out"><span>Example</span>The site you're on: hand-built, with a calm version for people who turn motion off.</p>
+          <ul class="svc-links">
+            <li><span>Three visual concepts, one you pick</span></li>
+            <li><span>Launch on Netlify or Vercel, on your domain</span></li>
+          </ul>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="hwork" id="work" aria-labelledby="work-title">
-    <div class="wrap k-head hwork-head">
-      <div>
-        <p class="eyebrow">Selected builds</p>
-        <h2 id="work-title" class="k-title">Built <span class="accent">and shipped.</span></h2>
-      </div>
-      <p class="hcount" aria-hidden="true"><b id="wcur">01</b> / 05</p>
+  <section class="k-section kwork" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+    <div class="k-head">
+      <p class="eyebrow">Selected builds</p>
+      <h2 id="work-title" class="k-title">Built <span class="accent">and shipped.</span></h2>
     </div>
-    <div class="hwork-track" tabindex="0" aria-label="Selected builds, scroll sideways">
-      <a class="panel" href="work/snapfolio.html" data-curtain="SnapFolio">
+    <div class="wgrid">
+      <a class="panel feature" href="work/snapfolio.html" data-curtain="SnapFolio">
         <div class="p-shot mascot"><div class="snappy"><picture><source type="image/avif" srcset="assets/img/work/snapfolio-lean-sm.avif 380w, assets/img/work/snapfolio-lean-lg.avif 640w" sizes="(max-width: 860px) 62vw, 400px"><img src="assets/img/work/snapfolio-lean-lg.webp" srcset="assets/img/work/snapfolio-lean-sm.webp 380w, assets/img/work/snapfolio-lean-lg.webp 640w" sizes="(max-width: 860px) 62vw, 400px" width="640" height="514" loading="lazy" decoding="async" alt="Snappy, the SnapFolio mascot, smiling and leaning on the edge of the card"></picture></div><span class="ledge" aria-hidden="true"></span></div>
         <div class="p-body">
-          <span class="p-num" aria-hidden="true">01</span>
           <div>
             <p class="eyebrow">Product · SnapFolio</p>
             <p class="p-metric">A CV in. <span class="accent">A portfolio out.</span></p>
@@ -159,9 +144,8 @@
         </div>
       </a>
       <a class="panel" href="work/invoice.html" data-curtain="Invoice processing">
-        <div class="p-shot"><picture><source type="image/avif" srcset="assets/img/work/invoice-sm.avif 640w, assets/img/work/invoice-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/invoice-lg.webp" srcset="assets/img/work/invoice-sm.webp 640w, assets/img/work/invoice-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="596" loading="lazy" decoding="async" alt="The n8n invoice workflow: Gmail trigger, PDF extraction, AI check, validation, duplicate lookup and Google Sheets"></picture></div>
+        <div class="p-shot" style="--z:1.55;--o:58% 62%"><picture><source type="image/avif" srcset="assets/img/work/invoice-sm.avif 640w, assets/img/work/invoice-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/invoice-lg.webp" srcset="assets/img/work/invoice-sm.webp 640w, assets/img/work/invoice-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="596" loading="lazy" decoding="async" alt="The n8n invoice workflow: Gmail trigger, PDF extraction, AI check, validation, duplicate lookup and Google Sheets"></picture></div>
         <div class="p-body">
-          <span class="p-num" aria-hidden="true">02</span>
           <div>
             <p class="eyebrow">Automation · Invoices</p>
             <p class="p-metric">~<span class="count" data-to="30">30</span> sec <span class="accent">per invoice</span></p>
@@ -172,9 +156,8 @@
         </div>
       </a>
       <a class="panel" href="work/hiring.html" data-curtain="Hiring assistant">
-        <div class="p-shot"><picture><source type="image/avif" srcset="assets/img/work/hiring-sm.avif 640w, assets/img/work/hiring-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/hiring-lg.webp" srcset="assets/img/work/hiring-sm.webp 640w, assets/img/work/hiring-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="402" loading="lazy" decoding="async" alt="The n8n hiring workflow with scoring, question writing, email and scheduling agents"></picture></div>
+        <div class="p-shot" style="--z:1.35;--o:62% 45%"><picture><source type="image/avif" srcset="assets/img/work/hiring-sm.avif 640w, assets/img/work/hiring-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/hiring-lg.webp" srcset="assets/img/work/hiring-sm.webp 640w, assets/img/work/hiring-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="402" loading="lazy" decoding="async" alt="The n8n hiring workflow with scoring, question writing, email and scheduling agents"></picture></div>
         <div class="p-body">
-          <span class="p-num" aria-hidden="true">03</span>
           <div>
             <p class="eyebrow">Automation · Hiring</p>
             <p class="p-metric">~<span class="count" data-to="10">10</span> min <span class="accent">for <span class="count" data-to="50">50</span> CVs</span></p>
@@ -185,9 +168,8 @@
         </div>
       </a>
       <a class="panel" href="work/shop.html" data-curtain="Shop assistant">
-        <div class="p-shot"><picture><source type="image/avif" srcset="assets/img/work/shop-sm.avif 640w, assets/img/work/shop-lg.avif 984w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/shop-lg.webp" srcset="assets/img/work/shop-sm.webp 640w, assets/img/work/shop-lg.webp 984w" sizes="(max-width: 860px) 90vw, 640px" width="984" height="593" loading="lazy" decoding="async" alt="The n8n Messenger assistant workflow for a toy shop"></picture></div>
+        <div class="p-shot" style="--z:1.3;--o:50% 55%"><picture><source type="image/avif" srcset="assets/img/work/shop-sm.avif 640w, assets/img/work/shop-lg.avif 984w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/shop-lg.webp" srcset="assets/img/work/shop-sm.webp 640w, assets/img/work/shop-lg.webp 984w" sizes="(max-width: 860px) 90vw, 640px" width="984" height="593" loading="lazy" decoding="async" alt="The n8n Messenger assistant workflow for a toy shop"></picture></div>
         <div class="p-body">
-          <span class="p-num" aria-hidden="true">04</span>
           <div>
             <p class="eyebrow">AI assistant · Customer messages</p>
             <p class="p-metric">Replies <span class="accent">in seconds</span></p>
@@ -198,9 +180,8 @@
         </div>
       </a>
       <a class="panel" href="work/jobs.html" data-curtain="Job search assistant">
-        <div class="p-shot"><picture><source type="image/avif" srcset="assets/img/work/jobs-sm.avif 640w, assets/img/work/jobs-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/jobs-lg.webp" srcset="assets/img/work/jobs-sm.webp 640w, assets/img/work/jobs-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="446" loading="lazy" decoding="async" alt="The n8n job search workflow controlled from Slack"></picture></div>
+        <div class="p-shot" style="--z:1.5;--o:60% 30%"><picture><source type="image/avif" srcset="assets/img/work/jobs-sm.avif 640w, assets/img/work/jobs-lg.avif 1200w" sizes="(max-width: 860px) 90vw, 640px"><img src="assets/img/work/jobs-lg.webp" srcset="assets/img/work/jobs-sm.webp 640w, assets/img/work/jobs-lg.webp 1200w" sizes="(max-width: 860px) 90vw, 640px" width="1200" height="446" loading="lazy" decoding="async" alt="The n8n job search workflow controlled from Slack"></picture></div>
         <div class="p-body">
-          <span class="p-num" aria-hidden="true">05</span>
           <div>
             <p class="eyebrow">Automation · Job search</p>
             <p class="p-metric">Openings found, <span class="accent">drafts ready</span></p>
@@ -211,7 +192,11 @@
         </div>
       </a>
     </div>
-    <div class="wrap hprog" aria-hidden="true"><i></i></div>
+    <div class="mid-cta">
+      <p>Have a process like one of these? <span class="accent">Let's look at yours.</span></p>
+      <a class="btn btn-cta magnetic" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a 30-min call <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    </div>
   </section>
 
   <section class="section k-section" id="run" aria-labelledby="run-title">
@@ -222,8 +207,8 @@
       </div>
       <div class="bench">
         <div class="bench-top">
-          <p>The invoice workflow, step by step, with the checks that stop bad data.</p>
-          <button class="run" type="button">▶ Run sample</button><span class="scrub-hint">Scroll to run it ↓</span>
+          <p>Press run to send a sample invoice email through the workflow. Watch each check, then the new row in the sheet.</p>
+          <button class="run" type="button"><span aria-hidden="true">▶</span> Run it</button>
         </div>
         <div class="flowwrap"><span class="bar" aria-hidden="true"></span>
           <ol class="flow">
@@ -234,9 +219,38 @@
             <li class="node"><span class="dot" aria-hidden="true">▦</span><strong>Write the row</strong><small>Google Sheets</small></li>
           </ol>
         </div>
+        <div class="demo">
+          <article class="mail" aria-label="Sample invoice email">
+            <header><span class="m-from">billing@acme-supplies.example</span><span class="m-subj">Invoice INV-2041</span><span class="m-att">INV-2041.pdf</span></header>
+            <dl class="inv">
+              <div data-f="vendor"><dt>Vendor</dt><dd>Acme Supplies</dd></div>
+              <div data-f="no"><dt>Invoice no.</dt><dd>INV-2041</dd></div>
+              <div data-f="date"><dt>Date</dt><dd>2026-11-28</dd></div>
+              <div data-f="items"><dt>Line items</dt><dd>6</dd></div>
+              <div data-f="total"><dt>Total</dt><dd>₱18,450.00</dd></div>
+            </dl>
+          </article>
+          <div class="sheet" role="region" aria-label="Sample spreadsheet, AP Invoices" tabindex="0">
+            <p class="sheet-name">AP Invoices</p>
+            <table>
+              <thead><tr><th scope="col">#</th><th scope="col">Vendor</th><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Total</th></tr></thead>
+              <tbody>
+                <tr><td>210</td><td>Luzon Print Co.</td><td>LP-0457</td><td>2026-11-24</td><td>₱3,780.00</td></tr>
+                <tr><td>211</td><td>Metro Office Hub</td><td>MOH-992</td><td>2026-11-25</td><td>₱9,215.50</td></tr>
+                <tr><td>212</td><td>Northwind Paper</td><td>NW-7730</td><td>2026-11-26</td><td>₱6,120.00</td></tr>
+                <tr><td>213</td><td>Bay Freight</td><td>BF-1188</td><td>2026-11-27</td><td>₱11,900.00</td></tr>
+                <tr class="new"><td>214</td><td data-k="vendor"></td><td data-k="no"></td><td data-k="date"></td><td data-k="total"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         <div class="log" aria-live="polite"></div>
         <p class="sample">Sample run with example data, for illustration.</p>
       </div>
+      <div class="mid-cta">
+      <p>Want this for your inbox? <span class="accent">Book a call and we'll map it.</span></p>
+      <a class="btn btn-cta magnetic" href="https://calendly.com/rolancdaniel/30min" target="_blank" rel="noopener">Book a 30-min call <span class="arr" aria-hidden="true">→</span></a>
+    </div>
     </div>
   </section>
 

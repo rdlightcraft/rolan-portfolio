@@ -8,7 +8,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.02;letter-sp
 h2{font-size:clamp(2rem,4.4vw,3.4rem)}
 em.accent,.accent{font-family:var(--f-accent);font-style:italic;font-weight:400;color:var(--signal);letter-spacing:-.01em}
 .wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
-.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--action);margin:0}
+.eyebrow{font:500 .88rem/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--action);margin:0}
 .lede{color:var(--muted);max-width:58ch}
 
 /* buttons */

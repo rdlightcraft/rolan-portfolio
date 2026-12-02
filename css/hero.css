@@ -24,7 +24,7 @@
 .hero h1{font-size:var(--step-3);font-weight:800}
 .hero h1 .accent{display:block;font-size:1.08em;margin-top:.04em}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.creds{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 .82rem/1.4 var(--f-mono);color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}
+.creds{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 .92rem/1.4 var(--f-mono);color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}
 .creds span::before{content:"▸ ";color:var(--action)}
 
 @media (max-width:860px){

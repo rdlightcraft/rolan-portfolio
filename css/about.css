@@ -11,7 +11,7 @@
 .about .lede{color:var(--ink);font-size:1.12rem}
 .about .lede+.lede{color:var(--muted);font-size:1rem;margin-top:18px}
 .kit{margin:0;border-top:1px solid var(--line)}
-.kit div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.kit div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:1.02rem}
 .kit dt{color:var(--muted)}
 .kit dd{margin:0;text-align:right}
 
@@ -25,8 +25,8 @@
 .cta-book img{width:100%;height:auto}
 .form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
 .form h3{font-size:1.3rem;font-weight:600}
-.form p.note{color:var(--muted);font-size:.9rem}
-.form label{display:grid;gap:6px;font:500 .82rem/1.2 var(--f-mono);color:var(--muted)}
+.form p.note{color:var(--muted);font-size:1rem}
+.form label{display:grid;gap:6px;font:500 .9rem/1.2 var(--f-mono);color:var(--muted)}
 .form input,.form textarea{font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
 .form textarea{min-height:130px;resize:vertical}
 .form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--signal);outline-offset:1px;border-color:transparent}
@@ -35,7 +35,7 @@
 
 /* Footer */
 .foot{border-top:1px solid var(--line)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:28px 48px;font:400 .82rem/1.5 var(--f-mono);color:var(--faint)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:28px 48px;font:400 .9rem/1.5 var(--f-mono);color:var(--faint)}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--ink)}
 .privacy{flex-basis:100%;margin:0;padding-right:min(30vw,420px);text-wrap:pretty}

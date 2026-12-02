@@ -1,74 +1,60 @@
-// "Watch one run": the invoice workflow.
-// Desktop with motion: GSAP ScrollTrigger pins the section and scroll scrubs through the 5 steps.
-// Phones / reduced motion: autoplays once when in view, with a Run again button.
+// "Watch one run": press Run it and a sample invoice email goes through the five workflow steps.
+// The fields are read off the invoice, checked, matched against the sheet for duplicates,
+// and then written as a new row in the sample "AP Invoices" sheet. Example data only.
+// Reduced motion: the run completes at once, with no stepping.
 const LINES = [
   'new email from billing@acme-supplies.example · "Invoice INV-2041"',
-  'extracted vendor, invoice no., date, 6 line items, total ₱18,450.00',
-  'line items sum to total · date valid · vendor known',
-  'INV-2041 not seen before · ok to save',
+  'read vendor, invoice no., date, 6 line items, total ₱18,450.00',
+  'line items add up to the total · date valid · vendor known',
+  'INV-2041 not in the sheet yet · ok to save',
   'row 214 written to "AP Invoices" · done in 28.4s',
 ];
+const ROW = { vendor: 'Acme Supplies', no: 'INV-2041', date: '2026-11-28', total: '₱18,450.00' };
+const STEP = 900;
 
-function loadScript(src) {
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
-}
-
-export function initRun(section, { reduceMotion, ensureGsap }) {
+export function initRun(section, { reduceMotion }) {
   if (!section) return;
   const nodes = [...section.querySelectorAll('.node')];
   const bar = section.querySelector('.bar'), log = section.querySelector('.log'), btn = section.querySelector('.run');
-  const stamp = i => { const s = 14 + Math.round(i * 7.1); return '09:42:' + String(s).padStart(2, '0'); };
+  const mail = section.querySelector('.mail'), fields = [...section.querySelectorAll('.inv [data-f]')];
+  const sheet = section.querySelector('.sheet'), row = section.querySelector('tr.new');
+  const cells = [...row.querySelectorAll('[data-k]')], oldRows = [...sheet.querySelectorAll('tbody tr:not(.new)')];
+  const stamp = i => '09:42:' + String(14 + Math.round(i * 7.1)).padStart(2, '0');
   const line = i => { const d = document.createElement('div'); d.innerHTML = `<span class="t">${stamp(i)}</span> ${i === LINES.length - 1 ? '<span class="ok">✓</span> ' : ''}`; d.append(LINES[i]); log.append(d); };
-  const waiting = () => { log.innerHTML = '<div><span class="t">--:--:--</span> waiting for an invoice…</div>'; };
   const barTo = k => { bar.style.transform = `scaleX(${k <= 1 ? 0 : (k - 1) / (nodes.length - 1)})`; };
 
-  let shown = -1;
-  function setStep(k) {
-    if (k === shown) return; shown = k;
-    nodes.forEach((n, i) => n.classList.toggle('on', i < k));
-    barTo(k); log.innerHTML = '';
-    if (k === 0) waiting();
-    for (let i = 0; i < k; i++) line(i);
+  function reset() {
+    nodes.forEach(n => n.classList.remove('on')); barTo(0);
+    mail.classList.remove('in', 'done'); fields.forEach(f => f.classList.remove('x', 'ok'));
+    oldRows.forEach(r => r.classList.remove('scan')); row.classList.remove('in', 'flash');
+    cells.forEach(c => { c.textContent = ''; c.classList.remove('typed'); });
+    log.innerHTML = '<div><span class="t">--:--:--</span> waiting for an invoice…</div>';
   }
 
-  let timers = [], ran = false;
+  // What each step does to the invoice and the sheet.
+  const acts = [
+    () => mail.classList.add('in'),
+    () => fields.forEach((f, i) => setTimeout(() => f.classList.add('x'), reduceMotion ? 0 : i * 110)),
+    () => fields.forEach(f => f.classList.add('ok')),
+    () => oldRows.forEach((r, i) => setTimeout(() => r.classList.add('scan'), reduceMotion ? 0 : i * 160)),
+    () => {
+      mail.classList.add('done'); oldRows.forEach(o => o.classList.remove('scan')); row.classList.add('in');
+      cells.forEach((c, i) => setTimeout(() => { c.textContent = ROW[c.dataset.k]; c.classList.add('typed'); }, reduceMotion ? 0 : 80 + i * 120));
+      setTimeout(() => row.classList.add('flash'), reduceMotion ? 0 : 600);
+    },
+  ];
+  const doStep = i => { nodes[i].classList.add('on'); barTo(i + 1); if (i === 0) log.innerHTML = ''; line(i); acts[i](); };
+
+  let timers = [];
   function play() {
-    ran = true; timers.forEach(clearTimeout); timers = [];
-    if (reduceMotion) { setStep(nodes.length); btn.textContent = '↻ Run again'; return; }
-    btn.disabled = true; setStep(0); log.innerHTML = '';
+    timers.forEach(clearTimeout); timers = []; reset();
+    if (reduceMotion) { nodes.forEach((_, i) => doStep(i)); btn.firstChild.textContent = '↻'; btn.lastChild.textContent = ' Run again'; return; }
+    btn.disabled = true;
     nodes.forEach((_, i) => timers.push(setTimeout(() => {
-      shown = i + 1; nodes[i].classList.add('on'); line(i); barTo(i + 1);
-      if (i === nodes.length - 1) { btn.disabled = false; btn.textContent = '↻ Run again'; }
-    }, 200 + i * 650)));
+      doStep(i);
+      if (i === nodes.length - 1) timers.push(setTimeout(() => { btn.disabled = false; btn.lastChild.textContent = ' Run again'; btn.firstChild.textContent = '↻'; }, 700));
+    }, 250 + i * STEP)));
   }
   btn.addEventListener('click', play);
-
-  // Scroll-scrub on wide screens with motion. GSAP loads only here.
-  const wide = matchMedia('(min-width: 861px)');
-  let st = null;
-  async function setupScrub() {
-    if (st) { st.kill(); st = null; document.body.classList.remove('scrubbing'); }
-    if (reduceMotion || !wide.matches) return;
-    try {
-      if (ensureGsap) await ensureGsap();
-      else if (!window.ScrollTrigger) { await loadScript('js/vendor/gsap.min.js'); await loadScript('js/vendor/ScrollTrigger.min.js'); }
-    } catch { return; }
-    if (!wide.matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    timers.forEach(clearTimeout); btn.disabled = false;
-    document.body.classList.add('scrubbing'); ran = true; shown = -1; setStep(0);
-    st = ScrollTrigger.create({
-      trigger: section, start: 'top top+=70', end: '+=1400', pin: true, scrub: true,
-      onUpdate: self => setStep(Math.min(nodes.length, Math.floor(self.progress * (nodes.length + 0.6)))),
-    });
-  }
-  wide.addEventListener('change', setupScrub);
-
-  // Otherwise, play once when the bench comes into view.
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !ran && !st) { play(); io.disconnect(); } }, { threshold: .5 });
-    io.observe(section.querySelector('.bench'));
-  }
-  waiting();
-  setupScrub();
+  reset();
 }
