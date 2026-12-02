@@ -1,6 +1,6 @@
 # rolan-portfolio
 
-> **Variant B: bold kinetic.** The home page loads `css/kinetic.css` and `js/kinetic.js` (oversized type, marquees, scroll drift, horizontal builds showcase, big cursor). Case pages are unchanged.
+> **Variant B: bold kinetic.** The home page loads `css/kinetic.css` and `js/kinetic.js` (oversized type, marquees, scroll drift, horizontal builds showcase, big cursor). Case pages are unchanged. Draft PR #12 targets `main` only so Netlify builds a deploy preview; do not merge it as is.
 
 Rolan Daniel's portfolio site. Plain HTML, CSS and JavaScript, hosted on Netlify. No framework and no build step.
 
