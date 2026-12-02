@@ -18,8 +18,47 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = t => 1 - Math.pow(1 - t, 3);
 
-initNetwork($('#net'), { reduceMotion: reduce });
+// Opening sequence (~2s, CSS in kinetic.css): glow blooms, wires draw in, portrait wipes up,
+// eyebrow types on, headline rises, then copy, Book a call and credentials. Off for reduced motion.
+if (!reduce) root.classList.add('intro');
+const net = initNetwork($('#net'), { reduceMotion: reduce, intro: !reduce });
 initSplit('main h1, main h2', { reduceMotion: reduce });
+// The headline waits for the portrait and eyebrow before its words rise.
+$$('.hero h1 .w > span').forEach(sp => { sp.style.animationDelay = (parseFloat(sp.style.animationDelay) || 0) + 700 + 'ms'; });
+
+// Book a call in the hero: hovering it sends copper pulses down the wires toward it.
+const heroCta = $('.hero .btn-cta');
+if (net && heroCta) {
+  heroCta.addEventListener('pointerenter', () => net.focus(heroCta));
+  heroCta.addEventListener('focus', () => net.focus(heroCta));
+  heroCta.addEventListener('pointerleave', () => net.release());
+  heroCta.addEventListener('blur', () => net.release());
+}
+
+// Scroll progress: a thin copper line under the nav.
+const sbar = $('.scrollbar i');
+const setScroll = () => { const max = document.documentElement.scrollHeight - innerHeight; sbar.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`; };
+addEventListener('scroll', setScroll, { passive: true }); addEventListener('resize', setScroll); setScroll();
+
+// Build metrics count up the first time their card comes into view.
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1100;
+    const tick = now => { const k = clamp((now - t0) / dur, 0, 1); el.textContent = Math.round(to * ease(k)); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  $$('.count').forEach(c => io.observe(c));
+}
+
+// Snappy rises over the card ledge when his card arrives.
+const snap = $('.snappy');
+if (snap && !reduce && 'IntersectionObserver' in window) {
+  snap.classList.add('pre');
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { snap.classList.replace('pre', 'up'); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(snap.parentElement);
+}
 initCurtain({ reduceMotion: reduce });
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
@@ -80,8 +119,8 @@ async function setupH() {
     });
     // Each screenshot drifts inside its panel as the row moves.
     panels.forEach(p => {
-      const img = $('.p-shot img', p);
-      gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
+      const img = $('.p-shot:not(.mascot) img', p);
+      if (img) gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
     });
   });
 }

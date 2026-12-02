@@ -98,12 +98,12 @@ html,body{overflow-x:clip}
 .p-shot{position:relative;overflow:hidden;border-right:1px solid var(--line);background:radial-gradient(80% 90% at 0% 100%,rgba(var(--glow),.22),transparent 60%),var(--well)}
 .p-shot picture{position:absolute;inset:0}
 .p-shot img{width:100%;height:100%;object-fit:contain;padding:clamp(12px,1.6vw,24px);transition:transform .8s var(--ease)}
-.p-shot.mascot img{padding:clamp(40px,9%,72px) 24% 0;object-position:center bottom}
 @media (min-width:861px){
   .panel:has(.mascot){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .p-shot.mascot{--glow-y:88%}
   .panel:has(.mascot) .p-metric{font-size:clamp(2rem,3.8vw,3.4rem)}
 }
-.panel:hover .p-shot img{transform:scale(1.04)}
+.panel:hover .p-shot:not(.mascot) img{transform:scale(1.04)}
 .p-body{display:grid;align-content:space-between;gap:20px;padding:clamp(22px,3vw,40px)}
 .p-body>div{display:grid;gap:12px}
 .p-num{font:800 clamp(3.4rem,8vw,7.5rem)/.8 var(--f-display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--action)}
@@ -124,6 +124,64 @@ html,body{overflow-x:clip}
 .hwork.is-h .hwork-track{overflow:visible;scroll-snap-type:none;width:max-content}
 .hwork.is-h .panel{height:min(62vh,580px);min-height:0}
 .hwork.is-h .p-shot:not(.mascot) img{scale:1.12}
+
+/* SnapFolio card: Snappy leans on a ledge made of the card's own surface, centred under a soft copper glow.
+   No divider, no second background: the image side and the text side read as one card. */
+.p-shot.mascot{--ledge:clamp(30px,13%,64px);border-right:0;background:
+  radial-gradient(closest-side at 50% 52%,rgba(var(--ember-rgb),.26),rgba(var(--ember-rgb),.07) 62%,transparent 100%) 50% var(--glow-y,40%)/88% 88% no-repeat,
+  radial-gradient(60% 50% at 50% 100%,rgba(var(--glow),.10),transparent 70%),var(--surface)}
+.ledge{position:absolute;z-index:1;left:9%;right:9%;bottom:0;height:var(--ledge);border-radius:16px 16px 0 0;
+  background:linear-gradient(var(--chip),var(--surface) 80%);border:1px solid var(--wire);border-bottom:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.ledge::before{content:"";position:absolute;z-index:3;left:14%;right:14%;top:-4px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px)}
+.snappy{position:absolute;z-index:2;left:50%;bottom:calc(var(--ledge) - 7%);width:min(74%,400px);translate:-50% 0;transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.snappy picture{position:static}
+.snappy img{display:block;width:100%;height:auto;padding:0;object-fit:fill}
+@media (prefers-reduced-motion:no-preference){
+  .snappy.pre{transform:translateY(75%)}
+  .snappy.up{animation:snapUp 1s cubic-bezier(.3,1.5,.5,1) backwards}
+  .snappy.up img{animation:breathe 4.5s ease-in-out 1.2s infinite;transform-origin:50% 100%}
+  .panel:hover .snappy,.panel:focus-visible .snappy{transform:translateY(-6%) rotate(-2deg)}
+  @keyframes snapUp{from{transform:translateY(75%)}}
+  @keyframes breathe{50%{transform:scale(1.015,1.025)}}
+}
+
+/* ---------- build metrics count up ---------- */
+.count{font-variant-numeric:tabular-nums}
+
+/* ---------- scroll progress under the nav ---------- */
+.scrollbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.scrollbar i{display:block;height:100%;background:var(--action);box-shadow:0 0 10px rgba(var(--ember-rgb),.7);transform:scaleX(0);transform-origin:left}
+
+/* ---------- hero opening sequence (~2s). .intro is only set when motion is allowed. ---------- */
+.intro .nav{animation:navIn .9s var(--ease) .15s backwards}
+.intro .glow{animation:bloom 1.8s var(--ease) backwards}
+.intro .net{animation:fadeIn .4s linear .2s backwards}
+.intro .portrait{animation:wipeUp 1.35s cubic-bezier(.7,0,.2,1) .15s backwards}
+.intro .portrait img{animation:settle 1.9s var(--ease) .15s backwards}
+.intro .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(to top,transparent 0 40%,rgba(var(--ember-rgb),.55) 50%,transparent 60% 100%) 0 0/100% 300% no-repeat;
+  -webkit-mask-image:radial-gradient(60% 55% at 50% 45%,#000,transparent 75%);mask-image:radial-gradient(60% 55% at 50% 45%,#000,transparent 75%);
+  animation:sweep 1.5s cubic-bezier(.5,0,.3,1) .45s both}
+.intro .hero .eyebrow{animation:typeOn .7s steps(28,end) .5s backwards}
+.intro .hero .lede{animation:fadeUp .8s var(--ease) 1.3s backwards}
+.intro .hero .btn-cta{animation:pop .7s cubic-bezier(.3,1.6,.5,1) 1.5s backwards,ring 1.1s ease-out 2.15s}
+.intro .hero .btn-link{animation:fadeUp .7s var(--ease) 1.65s backwards}
+.intro .hero .creds{animation:line .8s var(--ease) 1.7s backwards}
+.intro .hero .creds span{animation:fadeUp .6s var(--ease) backwards}
+.intro .hero .creds span:nth-child(1){animation-delay:1.8s}
+.intro .hero .creds span:nth-child(2){animation-delay:1.92s}
+@keyframes navIn{from{transform:translateY(-100%);opacity:0}}
+@keyframes bloom{from{transform:scale(.3);opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes wipeUp{from{clip-path:inset(38% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.14) translateY(4%)}}
+@keyframes sweep{from{background-position:0 100%;opacity:1}to{background-position:0 0;opacity:0}}
+@keyframes typeOn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(var(--ember-rgb),.65),0 14px 36px -12px rgba(var(--ember-rgb),.75)}to{box-shadow:0 0 0 22px rgba(var(--ember-rgb),0),0 14px 36px -12px rgba(var(--ember-rgb),.75)}}
+@keyframes line{from{border-top-color:transparent}}
 
 /* ---------- watch one run: louder bench ---------- */
 #run .bench{border-radius:24px}
@@ -174,7 +232,6 @@ html,body{overflow-x:clip}
   .menu-btn{order:3;margin-left:8px}
   .brand{margin-right:auto}
   .hero .wrap{padding-block:calc(var(--nav-h) + 8px) 40px}
-  .p-shot.mascot img{padding:20px 26% 0}
   .svc-in{grid-template-columns:1fr;gap:12px}
   .svc-num{padding-top:0}
   .hwork-head{grid-template-columns:1fr}
